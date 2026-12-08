@@ -1,0 +1,31 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  @apply bg-kuromi-bg font-pixel text-white antialiased;
+}
+
+/* pixel art should stay crisp when scaled */
+.pixelated {
+  image-rendering: pixelated;
+}
+
+@layer utilities {
+  .scrollbar-kuromi::-webkit-scrollbar { width: 6px; }
+  .scrollbar-kuromi::-webkit-scrollbar-thumb { background: #4a3a52; border-radius: 9999px; }
+}
+
+@keyframes blink {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+.dot { animation: blink 1.2s infinite both; }
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
