@@ -1,0 +1,17 @@
+__pycache__/
+.venv/
+chroma_db/
+
+# Frontend dependencies and build files
+node_modules/
+dist/
+
+# Environment and secret files
+.env
+.env.*
+!.env.example
+
+# Logs and system files
+*.log
+.DS_Store
+Thumbs.db
