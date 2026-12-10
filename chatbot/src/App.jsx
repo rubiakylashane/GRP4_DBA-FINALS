@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Sidebar from "./components/Sidebar.jsx";
 import Messages from "./components/Messages.jsx";
 import Composer from "./components/Composer.jsx";
@@ -6,8 +6,8 @@ import KnowledgeBar from "./components/KnowledgeBar.jsx";
 import SettingsPanel from "./components/SettingsPanel.jsx";
 import Decorations from "./components/Decorations.jsx";
 import useLocalStorage from "./lib/useLocalStorage.js";
-import { askKuromi, DEFAULT_SETTINGS } from "./lib/api.js";
-import { isSupported, readFileText } from "./lib/readFile.js";
+import { askKuromi, DEFAULT_SETTINGS, deleteFile, listFiles, uploadFile } from "./lib/api.js";
+import { isSupported } from "./lib/readFile.js";
 import skull from "./assets/KUROMI_SKULL.png";
 import settingsIcon from "./assets/SETTINGS_ICON.svg";
 import { PanelIcon } from "./components/Icons.jsx";
@@ -37,6 +37,21 @@ export default function App() {
     setToast(msg);
     setTimeout(() => setToast(""), 3500);
   };
+
+  // Show what the server has actually indexed; keep the on/off switches you set.
+  useEffect(() => {
+    listFiles()
+      .then((names) =>
+        setFiles((old) =>
+          names.map((name) => {
+            const prev = old.find((f) => f.name === name);
+            return { id: prev?.id ?? name, name, active: prev?.active ?? true };
+          })
+        )
+      )
+      .catch(() => notify("Can't reach the server. Is uvicorn running on port 8000?"));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const updateChat = (id, fn) => setChats((cs) => cs.map((c) => (c.id === id ? fn(c) : c)));
   const addMsg = (id, msg) => updateChat(id, (c) => ({ ...c, messages: [...c.messages, msg] }));
@@ -110,26 +125,34 @@ export default function App() {
   const upload = async (list) => {
     for (const f of list) {
       if (!isSupported(f.name)) {
-        notify(`${f.name}: only .pdf, .txt, .md, .csv and .json files are supported.`);
+        notify(`${f.name}: only .pdf, .docx, .txt, .md, .csv and .xlsx files are supported.`);
         continue;
       }
       try {
-        const text = (await readFileText(f)).trim();
-        if (!text) {
-          notify(`${f.name}: no readable text found (scanned PDFs need OCR).`);
-          continue;
-        }
-        setFiles((fs) => [
-          ...fs,
-          { id: `${Date.now()}-${Math.random()}`, name: f.name, size: f.size, text, active: true },
-        ]);
-      } catch {
-        notify(`${f.name}: couldn't read this file.`);
+        notify(`Indexing ${f.name}… this can take a moment.`);
+        const { name } = await uploadFile(f);
+        setFiles((fs) =>
+          fs.some((x) => x.name === name)
+            ? fs.map((x) => (x.name === name ? { ...x, active: true } : x))
+            : [...fs, { id: `${Date.now()}-${Math.random()}`, name, active: true }]
+        );
+        notify(`${name} is ready.`);
+      } catch (e) {
+        notify(`${f.name}: ${e.message}`);
       }
     }
   };
   const toggleFile = (id) => setFiles((fs) => fs.map((f) => (f.id === id ? { ...f, active: !f.active } : f)));
-  const removeFile = (id) => setFiles((fs) => fs.filter((f) => f.id !== id));
+  const removeFile = async (id) => {
+    const f = files.find((x) => x.id === id);
+    setFiles((fs) => fs.filter((x) => x.id !== id));
+    if (!f) return;
+    try {
+      await deleteFile(f.name);
+    } catch {
+      notify(`Couldn't remove ${f.name} from the index.`);
+    }
+  };
 
   return (
     <div className="flex h-full overflow-hidden">
