@@ -1,104 +1,33 @@
 // ---------------------------------------------------------------
-// Mock Kuromi "backend". Everything runs in the browser.
-// Replace askKuromi() with a real call to your server (see TODO).
+// Real backend client. Talks to the FastAPI server (api.py) which
+// runs Ollama + Chroma on your own PC.
 // ---------------------------------------------------------------
 
-// Edit this list to match the models your backend supports.
+export const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
+
+// Must match model tags you have pulled in Ollama (run `ollama list`).
 export const MODELS = [
-  { id: "model-fast", label: "Fast (small model)" },
-  { id: "model-balanced", label: "Balanced" },
-  { id: "model-smart", label: "Smart (large model)" },
+  { id: "llama3.1:8b", label: "Llama 3.1 (8B)" },
+  { id: "llama3.2:3b", label: "Llama 3.2 (3B)" },
 ];
 
 export const DEFAULT_SETTINGS = { model: MODELS[0].id, topK: 4, strict: true };
-
-const STOP = new Set(
-  "the and for are was were what who how why when where which with that this from have has had you your can could would should about into than then them they their there will just not but all any our out use used using is it of to in on a an as at be by or if do does did me my we i".split(" ")
-);
-
-const tokenize = (s) =>
-  (s.toLowerCase().match(/[a-z0-9À-ɏ]+/g) || []).filter((w) => w.length > 2 && !STOP.has(w));
-
-// One chunk per paragraph. Only paragraphs longer than `size` are split (by sentence).
-export function chunkText(text, size = 500) {
-  const chunks = [];
-  for (const para of text.split(/\n\s*\n/)) {
-    const p = para.trim();
-    if (!p) continue;
-    if (p.length <= size) {
-      chunks.push(p);
-      continue;
-    }
-    let cur = "";
-    for (const sent of p.match(/[^.!?\n]+[.!?]*\s*/g) || [p]) {
-      if ((cur + sent).length > size && cur) {
-        chunks.push(cur.trim());
-        cur = "";
-      }
-      cur += sent;
-    }
-    if (cur.trim()) chunks.push(cur.trim());
-  }
-  return chunks;
-}
-
-// Keyword-overlap retrieval over the ACTIVE knowledge files, top_k best chunks.
-export function retrieve(question, files, topK) {
-  const q = new Set(tokenize(question));
-  if (q.size === 0) return [];
-  const hits = [];
-  for (const f of files.filter((f) => f.active)) {
-    for (const chunk of chunkText(f.text)) {
-      const words = new Set(tokenize(chunk));
-      let overlap = 0;
-      q.forEach((w) => words.has(w) && overlap++);
-      if (overlap > 0) hits.push({ file: f.name, text: chunk, score: overlap / q.size });
-    }
-  }
-  return hits.sort((a, b) => b.score - a.score).slice(0, topK);
-}
 
 const GREETING = /^(hi+|hello+|hey+|yo|thanks?|thank you|salamat|kumusta|good (morning|afternoon|evening))\b/i;
 // Short greetings / thanks are answered directly, with NO search.
 export const isSmallTalk = (q) => q.trim().split(/\s+/).length <= 4 && GREETING.test(q.trim());
 
-// "What is the penalty and who approves waivers?" -> 2 sub-questions (one search each).
-export function splitQuestion(q) {
-  const parts = q
-    .split(/\?|;|\s+and\s+/i)
-    .map((p) => p.trim())
-    .filter((p) => tokenize(p).length >= 1);
-  return parts.length > 1 ? parts : [q];
+async function failure(res) {
+  const body = await res.json().catch(() => null);
+  return new Error(typeof body?.detail === "string" ? body.detail : `HTTP ${res.status}`);
 }
 
-const delay = (ms) => new Promise((r) => setTimeout(r, ms));
-
 /**
- * Returns { kind: "answer" | "nomatch", text, sources: [{file, snippet}] }
- * Throws on request failure (App shows the error state with Retry).
+- Returns { kind: "answer" | "nomatch", text, sources: [{file, snippet}], searches }
+- Throws on request failure (App shows the error state with Retry).
  */
 export async function askKuromi({ question, files, settings }) {
-  // TODO: replace everything below with your real backend call, e.g.
-  //
-  // const res = await fetch("/api/chat", {
-  //   method: "POST",
-  //   headers: { "Content-Type": "application/json" },
-  //   body: JSON.stringify({
-  //     question,
-  //     model: settings.model,
-  //     top_k: settings.topK,
-  //     strict: settings.strict,
-  //     files: files.filter((f) => f.active).map((f) => f.name),
-  //   }),
-  // });
-  // if (!res.ok) throw new Error("Request failed");
-  // return await res.json(); // { kind, text, sources }
-
-  await delay(1200);
-  if (question.includes("#error")) throw new Error("Simulated failure"); // test hook
-
   if (isSmallTalk(question)) {
-    console.info("[Kuromi] small talk -> no search");
     return {
       kind: "answer",
       text: "Hi! I'm Kuromi. Ask me anything about your docs.",
@@ -106,56 +35,38 @@ export async function askKuromi({ question, files, settings }) {
       searches: [],
     };
   }
+  const model = MODELS.some((m) => m.id === settings.model) ? settings.model : MODELS[0].id;
+  const res = await fetch(`${API}/chat`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question,
+      model,
+      top_k: settings.topK,
+      strict: settings.strict,
+      files: files.filter((f) => f.active).map((f) => f.name),
+    }),
+  });
+  if (!res.ok) throw await failure(res);
+  return res.json();
+}
 
-  const active = files.filter((f) => f.active);
-  const queries = splitQuestion(question);
-  const perQuery = Math.max(1, Math.ceil(settings.topK / queries.length));
-  const searches = [];
-  const seen = new Set();
-  let hits = [];
-  for (const q of queries) {
-    const found = retrieve(q, files, perQuery);
-    console.info(`[Kuromi] search "${q}" ->`, found.map((h) => `${h.file} (${h.score.toFixed(2)})`));
-    searches.push({ query: q, hits: found.length });
-    for (const h of found) {
-      const key = h.file + h.text;
-      if (!seen.has(key)) {
-        seen.add(key);
-        hits.push(h);
-      }
-    }
-  }
-  hits = hits.sort((a, b) => b.score - a.score).slice(0, settings.topK);
+// Names of the files currently in the server's index.
+export async function listFiles() {
+  const res = await fetch(`${API}/files`);
+  if (!res.ok) throw await failure(res);
+  return (await res.json()).files;
+}
 
-  if (hits.length === 0) {
-    if (settings.strict) {
-      return {
-        kind: "nomatch",
-        text: active.length
-          ? "I couldn't find anything about that in your active knowledge files. Try rephrasing, or turn on another file."
-          : "There's no active knowledge file yet. Upload one with the + button (or switch one on) so I can answer from it.",
-        sources: [],
-        searches,
-      };
-    }
-    return {
-      kind: "answer",
-      text: "(General answer from the model goes here — nothing matched your files.)",
-      sources: [],
-      searches,
-    };
-  }
+export async function uploadFile(file) {
+  const form = new FormData();
+  form.append("file", file);
+  const res = await fetch(`${API}/upload`, { method: "POST", body: form });
+  if (!res.ok) throw await failure(res);
+  return res.json(); // { name }
+}
 
-  return {
-    kind: "answer",
-    text: hits
-      .slice(0, 2)
-      .map((h) => h.text)
-      .join("\n\n"),
-    sources: hits.map((h) => ({
-      file: h.file,
-      snippet: h.text.length > 220 ? h.text.slice(0, 220) + "…" : h.text,
-    })),
-    searches,
-  };
+export async function deleteFile(name) {
+  const res = await fetch(`${API}/files/${encodeURIComponent(name)}`, { method: "DELETE" });
+  if (!res.ok) throw await failure(res);
 }
