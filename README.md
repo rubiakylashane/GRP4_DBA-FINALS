@@ -156,7 +156,7 @@ The right passage should appear in the top 4. Distances below about 0.6 are good
 
 | Setting | File | Default | Change it when |
 |---|---|---|---|
-| `MAX_DISTANCE` | `backend/api.py` | 0.75 | Strict mode says "not found" too often (raise to about 0.85), or answers from unrelated text (lower to about 0.65) |
+| `MAX_DISTANCE` | `api.py` | 0.6 | Strict mode says "not found" too often (raise to about 0.85), or answers from unrelated text (lower to about 0.65) |
 | `CHUNK_CHARS` / `OVERLAP` | `backend/ingest.py` | 1000 / 150 | The right file is found but the wrong passage (try 500 to 1500). Re-run ingest afterwards. |
 | `NUM_CTX` | `backend/common.py` | 8192 | Answers are cut off or the context is ignored (try 16384 if memory allows) |
 | `CHAT_MODEL` | `backend/common.py` | `llama3.1:8b` | You want a different Ollama model |
