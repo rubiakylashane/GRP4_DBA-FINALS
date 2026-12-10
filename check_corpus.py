@@ -1,8 +1,3 @@
-"""Pre-exam corpus check. Run from the project folder:  python check_corpus.py
-1) Shows which required prefixes are present/missing in docs/
-2) Scans docs/ for likely secrets (passwords, keys, hashes, connection strings)
-3) Warns about files the indexer cannot read (images, empty/scanned PDFs, other types)
-Does not modify anything."""
 import re
 import sys
 from pathlib import Path
