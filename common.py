@@ -2,7 +2,7 @@
 import chromadb
 import ollama
 
-CHAT_MODEL = "llama3.1:8b"
+CHAT_MODEL = "llama3.2:8b"
 EMBED_MODEL = "nomic-embed-text"
 NUM_CTX = 8192  # Ollama's default context is small; raise it so retrieved chunks fit
 

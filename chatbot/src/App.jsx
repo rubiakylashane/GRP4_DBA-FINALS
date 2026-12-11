@@ -28,6 +28,7 @@ export default function App() {
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [settingsOpen, setSettingsOpen] = useLocalStorage("kuromi.settingsOpen", true);
+  const [knowledgeOpen, setKnowledgeOpen] = useLocalStorage("kuromi.knowledgeOpen", true);
   const [typingId, setTypingId] = useState(null);
   const [toast, setToast] = useState("");
 
@@ -112,6 +113,20 @@ export default function App() {
     ask(id, text);
   };
 
+  const editMessage = (index, newText) => {
+    if (typingId !== null) return;
+    const id = active.id;
+    updateChat(id, (c) => {
+      const nextMessages = [...c.messages.slice(0, index), { role: "user", text: newText }];
+      return {
+        ...c,
+        title: index === 0 && c.title === c.messages[0]?.text ? newText : c.title,
+        messages: nextMessages,
+      };
+    });
+    ask(id, newText);
+  };
+
   const retry = (question) => {
     const id = active.id;
     updateChat(id, (c) => ({
@@ -191,13 +206,36 @@ export default function App() {
         />
 
         <div className="relative z-10 min-h-0 flex-1">
-          <Messages messages={active.messages} typing={typingId === active.id} onRetry={retry} />
+          <Messages
+            messages={active.messages}
+            typing={typingId === active.id}
+            onRetry={retry}
+            onEditMessage={editMessage}
+          />
         </div>
 
         <Decorations />
 
         <div className="relative z-20 mx-auto w-full max-w-3xl shrink-0 px-4 pb-10 pt-3">
-          <KnowledgeBar files={files} onToggle={toggleFile} onRemove={removeFile} />
+          {files.length > 0 && (
+            <div className="mb-1.5 flex items-center gap-2 text-xs">
+              <span className="text-white/60">
+                Knowledge ({files.filter((f) => f.active).length} active)
+              </span>
+              <button
+                type="button"
+                onClick={() => setKnowledgeOpen((o) => !o)}
+                className="rounded-md border border-white/15 bg-white/5 px-2 py-0.5 text-[11px] text-white/80 transition hover:border-kuromi-pink hover:bg-kuromi-active/25 hover:text-white"
+              >
+                {knowledgeOpen ? "Hide" : "Unhide"}
+              </button>
+            </div>
+          )}
+
+          {knowledgeOpen && (
+            <KnowledgeBar files={files} onToggle={toggleFile} onRemove={removeFile} />
+          )}
+
           <Composer onSend={send} onUpload={upload} disabled={typingId !== null} />
         </div>
 

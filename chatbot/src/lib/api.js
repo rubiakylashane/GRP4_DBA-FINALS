@@ -6,7 +6,10 @@
 export const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
 // Must match model tags you have pulled in Ollama (run `ollama list`).
-export const MODELS = [{ id: "llama3.1:8b", label: "Llama 3.1 (8B)" }];
+export const MODELS = [
+  { id: "llama3.1:8b", label: "Llama 3.1 (8B)" },
+  { id: "llama3.2:3b", label: "Llama 3.2 (3B)" },
+];
 
 export const DEFAULT_SETTINGS = { model: MODELS[0].id, topK: 4, strict: true };
 
@@ -20,8 +23,8 @@ async function failure(res) {
 }
 
 /**
- * Returns { kind: "answer" | "nomatch", text, sources: [{file, snippet}], searches }
- * Throws on request failure (App shows the error state with Retry).
+- Returns { kind: "answer" | "nomatch", text, sources: [{file, snippet}], searches }
+- Throws on request failure (App shows the error state with Retry).
  */
 export async function askKuromi({ question, files, settings }) {
   if (isSmallTalk(question)) {
