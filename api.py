@@ -30,6 +30,13 @@ app.add_middleware(
 
 NOT_FOUND_START = ("i don't know", "i do not know", "i don’t know")
 CITE_RE = re.compile(r"\[([^\[\]\n]+?):\s*(\d+)\]")  # [file:chunk]
+# Phrases that mean "the documents don't contain this". Used only to decide whether to show
+# the fallback "retrieved, not cited" chips: a refusal must not look like it has evidence.
+REFUSAL_RE = re.compile(
+    r"(do not know|don'?t know|no relevant|did not (yield|find|return)|"
+    r"(could not|couldn'?t|unable to|not able to) find|no information)",
+    re.I,
+)
 HIT_RE = re.compile(r"(?m)^\[([^\[\]\n]+?):(\d+)\] \(distance ([0-9.]+)\)\n")  # search_docs output
 
 
@@ -100,7 +107,7 @@ def summarize(history: list, answer: str) -> tuple[list[dict], list[dict]]:
             }
         )
 
-    if not sources and retrieved:
+    if not sources and retrieved and not REFUSAL_RE.search(answer):
         # llama3.1:8b often skips the [file:chunk] format. Show what the agent actually
         # retrieved instead, clearly labelled so it is not mistaken for a citation.
         for (file, chunk_no), hit in list(retrieved.items())[:8]:
