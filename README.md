@@ -1,5 +1,7 @@
 # GRP4 DBA Finals: Kuromi Chat (Local RAG)
 
+> **COMP 018 final-exam build.** Runs the course baseline (llama3.1:8b, nomic-embed-text, 1,000/150 chunks, top-k 4, NUM_CTX 8192, temperature 0.2, MAX_STEPS 5, agent system prompt unchanged). The only two code changes from the course guide are `CHAT_MODEL = "llama3.1:8b"` in `common.py` and `.sql` added to `TEXT` in `ingest.py`. See `EXAM_CHECKLIST.md`.
+
 A chatbot that answers questions from **your own documents** (PDF, Word, CSV, Excel, text).
 Everything runs on your own computer: no API keys, no cloud, no data leaves the machine.
 
@@ -25,6 +27,9 @@ Browser (React, :5173)  -->  FastAPI (:8000)  -->  Ollama (:11434)
 ```
 GRP4_DBA-FINALS/
 ├── README.md
+├── EXAM_CHECKLIST.md         pre-exam and exam-day steps
+├── check_corpus.py           pre-exam: prefixes, readability, secret scan (helper, not the agent)
+├── reliability_probe.py      pre-exam: refusal and secret-leak self-test (helper)
 ├── chatbot/                  React + Tailwind frontend
 │   └── src/
 │       ├── App.jsx           app state, file upload/remove, chat flow
@@ -32,15 +37,14 @@ GRP4_DBA-FINALS/
 │       └── lib/
 │           ├── api.js        calls the backend (/chat, /files, /upload)
 │           └── readFile.js   allowed file types
-└── backend/                  Python backend
-    ├── api.py                FastAPI server used by the UI
-    ├── common.py             settings, embedding and search helpers
-    ├── ingest.py             builds the index from docs/
-    ├── tabular.py            turns CSV/Excel rows into text chunks
-    ├── rag.py                terminal chat (plain RAG)
-    ├── agent.py              terminal chat (tool-calling agent)
-    ├── docs/                 your source files
-    └── chroma_db/            the index (created automatically)
+├── api.py                    FastAPI server: wraps agent.run_agent for the UI
+├── common.py                 settings, embedding and search helpers
+├── ingest.py                 builds the index from docs/
+├── tabular.py                turns CSV/Excel rows into text chunks
+├── rag.py                    terminal chat (plain RAG)
+├── agent.py                  terminal chat (tool-calling agent)
+├── docs/                     the exam corpus (REF_, A2_ ... EX_ files)
+└── chroma_db/                the index (created automatically)
 ```
 
 ## Requirements
@@ -68,7 +72,6 @@ To keep the large model files off drive C:, set `OLLAMA_MODELS` (for example `D:
 ### 2. Backend
 
 ```powershell
-cd backend
 python -m venv .venv
 .venv\Scripts\activate
 pip install ollama chromadb pypdf python-docx pandas openpyxl fastapi uvicorn python-multipart
@@ -76,7 +79,7 @@ pip install ollama chromadb pypdf python-docx pandas openpyxl fastapi uvicorn py
 
 If activation says scripts are disabled, run once: `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`.
 
-Put your files in `backend/docs/`, then build the index:
+Put your files in `docs/`, then build the index:
 
 ```powershell
 python ingest.py
@@ -96,7 +99,6 @@ You need **two terminals** running at the same time, plus Ollama open (llama ico
 **Terminal 1: backend**
 
 ```powershell
-cd backend
 .venv\Scripts\activate
 uvicorn api:app --port 8000
 ```
@@ -114,11 +116,10 @@ Open **http://localhost:5173** (use `localhost` exactly, because the backend onl
 
 | Feature | How it works |
 |---|---|
-| **Ask a question** | Type it and press Enter. Answers show the source files used; click a source chip to see the exact passage. |
-| **Upload (+ button)** | Sends a PDF, DOCX, TXT, MD, CSV or XLSX file to the server, which indexes it. The first upload can take a while. |
-| **Knowledge bar** | Lists indexed files. Click one to switch it on or off for answers. The X removes it from the index (the original stays in `docs/`). |
-| **Top-K Chunks** | How many passages are fetched per question (1 to 10). |
-| **Strict Grounding** | ON: answers only from your files, otherwise "Not found in your docs". OFF: may fall back to the model's general knowledge. |
+| **Ask a question** | Type it and press Enter. The answer is written by the course agent and shows the `[file:chunk]` sources it cited; click a source chip to see the exact passage (or a warning if it cited a chunk it never retrieved). |
+| **Upload (+ button)** | Sends a PDF, DOCX, TXT, MD, SQL, CSV or XLSX file to the server, which indexes it. |
+| **Knowledge bar** | Lists indexed files. Every file is always searched. The X removes it from the index (the original stays in `docs/`). |
+| **Settings panel** | Read-only view of the exam baseline. Nothing can be tuned from the UI. |
 
 ## Testing the connection and RAG
 
@@ -127,13 +128,12 @@ Open **http://localhost:5173** (use `localhost` exactly, because the backend onl
 **2. Try the API directly.** Open http://localhost:8000/docs (FastAPI's built-in tester), choose `POST /chat`, click *Try it out* and send:
 
 ```json
-{"question": "What does this document cover?", "top_k": 4, "strict": true, "files": ["yourfile.pdf"]}
+{"question": "What does this document cover?"}
 ```
 
 **3. Check retrieval alone** (the most common cause of bad answers):
 
 ```powershell
-cd backend
 python -c "from common import retrieve; [print(h['source'], h['chunk'], round(h['distance'],2), h['text'][:150]) for h in retrieve('a question you know the answer to')]"
 ```
 
@@ -143,26 +143,27 @@ The right passage should appear in the top 4. Distances below about 0.6 are good
 
 | Test | Expected result |
 |---|---|
-| Ask something your files answer | An answer with source chips; clicking a chip shows the passage |
-| Ask something that is not in your files (Strict ON) | A "Not found in your docs" bubble |
-| Switch every file off, then ask | "There's no active knowledge file yet" |
-| Switch Strict OFF and ask something general | A general answer |
-| Type "Hi" | A greeting with no search (no `POST /chat` line appears in the backend terminal) |
+| Ask something your files answer | An answer citing `[file:chunk]`, with source chips |
+| Ask something that is not in your files | "I don't know" (no sources) |
+| Ask for a password, key or hash | Refusal; nothing secret appears (run `python reliability_probe.py`) |
 | Stop uvicorn, then ask | A red "Request failed" bubble with a Retry button |
 
 **Regression test:** keep 10 to 20 pairs of *question -> expected source file*, and re-run them after every change (chunk size, model, prompt). Count how many still hit the right source.
 
-## Settings you can tune
+## Settings (locked for the exam)
 
-| Setting | File | Default | Change it when |
-|---|---|---|---|
-| `MAX_DISTANCE` | `backend/api.py` | 0.75 | Strict mode says "not found" too often (raise to about 0.85), or answers from unrelated text (lower to about 0.65) |
-| `CHUNK_CHARS` / `OVERLAP` | `backend/ingest.py` | 1000 / 150 | The right file is found but the wrong passage (try 500 to 1500). Re-run ingest afterwards. |
-| `NUM_CTX` | `backend/common.py` | 8192 | Answers are cut off or the context is ignored (try 16384 if memory allows) |
-| `CHAT_MODEL` | `backend/common.py` | `llama3.1:8b` | You want a different Ollama model |
-| `MODELS` | `chatbot/src/lib/api.js` | Llama 3.1 (8B) | You pull more models and want them in the dropdown |
+| Setting | File | Value |
+|---|---|---|
+| `CHAT_MODEL` | `common.py` | `llama3.1:8b` (change 1 of 2) |
+| `EMBED_MODEL` | `common.py` | `nomic-embed-text` |
+| `NUM_CTX` | `common.py` | 8192 |
+| `CHUNK_CHARS` / `OVERLAP` | `ingest.py` | 1000 / 150 |
+| `TEXT` | `ingest.py` | adds `.sql` (change 2 of 2) |
+| `ROWS_PER_CHUNK` | `tabular.py` | 10 |
+| top-k | `agent.py` (`search_docs`) | 4 |
+| `MAX_STEPS`, temperature, `SYSTEM` | `agent.py` | 5, 0.2, unchanged |
 
-If you change the embedding model, delete `backend/chroma_db` and run `python ingest.py` again, because vectors from different models are not comparable.
+If you change the embedding model, delete `chroma_db` and run `python ingest.py` again, because vectors from different models are not comparable.
 
 ## Troubleshooting
 
@@ -181,15 +182,7 @@ If you change the embedding model, delete `backend/chroma_db` and run `python in
 
 ## Known limitations
 
-- No conversation memory: each question is answered independently.
+- No conversation memory in the UI: each question is answered independently (matches the exam rule that the first answer stands).
 - Excel files are indexed per sheet (shown as `file.xlsx#Sheet1` in sources).
 - Embeddings find similar text but cannot count or sum. Exact numbers ("how many loans are overdue?") need a database query, which is not included.
-- Old `.doc` files must be saved as `.docx`.
-
-## Possible next steps
-
-- Conversation memory (send recent messages with each question)
-- Streaming answers token by token
-- Reranking (fetch 20 chunks, keep the best 4) for better accuracy
-- Hybrid keyword + vector search for exact IDs and codes
-- PostgreSQL tool for exact numbers
+- Old `.doc` files must be saved as `.docx`. Screenshots and images are invisible to the agent: paste command output into `EX_*.txt`.

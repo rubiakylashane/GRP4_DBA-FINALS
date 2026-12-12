@@ -1,0 +1,1485 @@
+EX_A4_G03 - EXECUTION EVIDENCE TRANSCRIBED FROM SCREENSHOTS
+Activity 4 - Database Access Control (setup, roles, privileges, test results)
+Group: G03 (PAWPAW). Source: A4_G03_Report.pdf (screenshots as originally submitted).
+
+HOW THIS FILE WAS MADE: each block below is OCR text read from a screenshot embedded in the submitted PDF.
+It is a transcription, not a re-run. Original screenshots remain in the PDF at the page shown.
+OCR can misread characters (digits, underscores, '...' truncations from pgAdmin). Verify any number
+against the original screenshot before relying on it. Nothing here was re-executed or edited.
+==============================================================================
+
+### [A4] page 6 | Group 2 - Eventer: A High School Event Management System (HSEMS) | image #0
+Captions on this page: Figure 1. PostgreSQL database creation and initialization. || Figure 2. Database tables and objects displayed in pgAdmin.
+v => dropboxed_db
+> [4 Casts
+> & Catalogs
+> (C Event Triggers
+> ® Extensions
+> & Foreign Data Wrappers
+> —> Languages
+> © Publications
+> & Schemas (2)
+v %) Subscriptions
+
+### [A4] page 6 | Group 2 - Eventer: A High School Event Management System (HSEMS) | image #1
+v | Tables (8)
+> & attachments
+> & complaint_assignments
+> & complaint_categories
+> 3 complaints
+> & locations
+> & staff
+> & status_logs
+> users
+
+### [A4] page 9 | Group 4 - HealthBridge Clinic Management System (HBCMS) | image #2
+Captions on this page: Figure 1. PostgreSQL database creation and initialization. || Figure 2. Database tables and objects displayed in pgAdmin. || Figure 1. PostgreSQL database creation and initialization.
+v => grp02_event_management_db
+> (8) Casts
+> Y Catalogs
+> © Event Triggers
+> ® Extensions
+> & Foreign Data Wrappers
+> © Languages
+> © Publications
+> & Schemas (2)
+> ~) Subscriptions
+
+### [A4] page 9 | Group 4 - HealthBridge Clinic Management System (HBCMS) | image #3
+v | Tables (10)
+> & attendance
+> & audit_log
+> & event
+> & event_assignment
+> & event_schedule
+> & flyway_schema_history
+> & participant
+> Eirole
+> & user_account
+> & venue
+
+### [A4] page 10 | Group 5 - SHIORIcafe | image #4
+Captions on this page: Figure 2. Database tables and objects displayed in pgAdmin. || Figure 1. PostgreSQL database creation and initialization.
+~ ® grp03_projectdb
+> Casts
+> 8 Catalogs
+> IB Event Triggers
+> 7 Extensions
+> = Foreign Data Wrappers
+> &® Languages
+> @ Publications
+v & Schemas (1)
+
+### [A4] page 10 | Group 5 - SHIORIcafe | image #5
+v i Tables (11)
+> HB appointments
+> Ebilling
+> i deleted_records
+> m doctors
+>  medical_notes
+> EB patient_password_resets
+> HB patients
+> HB prescriptions
+> HB specialties
+> HE staff_password_resets
+> & staff_users
+
+### [A4] page 11 | Group 6 - Car Rental Management System | image #6
+Captions on this page: Figure 2. Database tables and objects displayed in pgAdmin. || Figure 1. PostgreSQL database creation and initialization.
+~ § grp10_shioricafedb
+> Casts
+> Y Catalogs
+> IB Event Triggers
+> %® Extensions
+> = Foreign Data Wrappers
+> &® Languages
+> @ Publications
+v % Schemas (2)
+> © public
+v @ shioricafe_schema
+
+### [A4] page 11 | Group 6 - Car Rental Management System | image #7
+v i Tables (17)
+> HB Category
+> He customer
+> HH menu_item
+> me order
+> ® order_discount
+> ® order_discount_allocation
+> HB order_item
+> HB payment_attempt
+> HB payment_refund
+> HB payment_refund_item_allocation
+> HB payment_reversal
+> HB payment_transaction
+> HB provider_event
+> reservation
+> mm staff
+> H® store_credit_ledger
+> m table
+
+### [A4] page 12 | Group 7 - Applicant Management System (AMS) | image #8
+Captions on this page: Figure 2. Database tables and objects displayed in pgAdmin. || Figure 1. PostgreSQL database creation and initialization.
+v =car_rental_db
+> (s9) Casts
+> & Catalogs
+> (C Event Triggers
+> ‘® Extensions
+> & Foreign Data Wrappers
+> © Languages
+> © Publications
+v &B Schemas (1)
+
+### [A4] page 12 | Group 7 - Applicant Management System (AMS) | image #9
+v | Tables (17)
+> & audit_log
+> & cancellation
+> 4) customer
+> E35 damage_fee
+> E43 damage_incident
+> & driver_license
+> 4 inspection_item
+> & inspection_photo
+> E43 payment
+> & rental
+> & rental_rate
+> & rental_terms
+> & staff
+> & vehicle
+> & vehicle_category
+> 5 vehicle_inspection
+> E43 vehicle_maintenance
+
+### [A4] page 13 | Group 8 - Catering Management System | image #10
+Captions on this page: Figure 2. Database tables and objects displayed in pgAdmin. || Figure 1. PostgreSQL database creation and initialization. || Figure 2. Database tables and objects displayed in pgAdmin.
+v => grp07_applicantdb
+> (6) Casts
+> & Catalogs
+> (C Event Triggers
+> ‘® Extensions
+> & Foreign Data Wrappers
+> © Languages
+> © Publications
+> & Schemas
+> ~~) Subscriptions
+
+### [A4] page 13 | Group 8 - Catering Management System | image #11
+v |) Tables (8)
+> © applicant
+> ES applicant_requirement
+> & application
+> & application_status
+> & department
+> & interview
+> & position
+> 3 requirement
+
+### [A4] page 13 | Group 8 - Catering Management System | image #12
+v & Catering_management_ap
+> & Casts
+> Y Catalogs
+> @ Event Triggers
+> @ Extensions
+> @ Foreign Data Wrappers
+> ™ Languages
+> ®@ Publications
+> % Schemas (1)
+> “@ Subscriptions
+
+### [A4] page 14 | Group 9 - Batumbakal Gym Membership Management System | image #13
+Captions on this page: Figure 1. PostgreSQL database creation and initialization. || Figure 2. Database tables and objects displayed in pgAdmin.
+v i Tables (11)
+> Hi admin
+> Hi cancellation
+> Mi customer
+> Hi employee
+> Mi event_assignment
+> HH inventory
+> Hi menu_item
+> MH package
+> HE payment
+> MH reservation
+> Mi reservation_menu
+
+### [A4] page 14 | Group 9 - Batumbakal Gym Membership Management System | image #14
+~ §& grp99_gymdb
+> & Casts
+> % Catalogs
+> I Event Triggers
+> 7 Extensions
+> Ss Foreign Data Wrappers
+> & Languages
+> @ Publications
+> & Schemas
+> “@ Subscriptions
+
+### [A4] page 14 | Group 9 - Batumbakal Gym Membership Management System | image #15
+> sequences
+~ i Tables (8)
+> attendance
+> m class_enrollments
+> m® Classes
+> HB members
+> HB membership_plans
+> EH memberships
+> EH payments
+> trainers
+
+### [A4] page 15 | Group 11 - ReserveIT | image #16
+Captions on this page: Figure 1. PostgreSQL database creation and initialization. || Figure 2. Database tables and objects displayed in pgAdmin. || Figure 1. PostgreSQL database creation and initialization.
+& grp10_unisyncdb
+> & Casts
+> 8 Catalogs
+> G& Event Triggers
+> 7 Extensions
+> Ss Foreign Data Wrappers
+> & Languages
+> @ Publications
+> % Schemas
+> “‘@ Subscriptions
+
+### [A4] page 15 | Group 11 - ReserveIT | image #17
+~ lim Tables (8)
+> Hm account
+> Hm event
+> Hm event_schedule
+> Hm membership
+> HE notification
+> HB organization
+> HB registration
+> Hm venue
+
+### [A4] page 15 | Group 11 - ReserveIT | image #18
+~ @ ReservelT
+> & Casts
+> 8 Catalogs
+> G& Event Triggers
+> %@ Extensions
+> | Foreign Data Wrappers
+> & Languages
+> @ Publications
+> % Schemas (1)
+> “@ Subscriptions
+
+### [A4] page 16 | Group 1 - DropBoxed | image #19
+Captions on this page: Figure 2. Database tables and objects displayed in pgAdmin.
+~ lim Tables (8)
+> H app_user
+> Hm department
+> H material
+> Hm penalty
+> HB reservation
+> Em reservation_material
+> Hi room
+> mm staff
+
+### [A4] page 30 | Group 1 - DropBoxed | image #20
+Captions on this page: Figure 3. Creation of PostgreSQL group roles and login accounts. || Figure 4. Role membership assignments and privilege grants. || Figure 5. Applied privilege restrictions.
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean boolean
+
+1 dropboxed_admin true false false false
+
+2 dropboxed_admin_role false false false false
+
+3 dropboxed_app true false false false
+
+4 dropboxed_app_role false false false false
+
+5 dropboxed_readonly_r... false false false false
+
+6 dropboxed_viewer true false false false
+
+### [A4] page 30 | Group 1 - DropBoxed | image #21
+group_role a tablename a assigned_privileges a
+name name text
+
+1 dropboxed_adm... attachments INSERT, TRIGGER, SELECT, UPDATE, DELETE, TRUNCATE, REFEREN...
+2 dropboxed_adm... complaint_assignme... INSERT, SELECT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIG...
+3 dropboxed_adm... complaint_categories INSERT, SELECT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIG...
+4 dropboxed_adm... complaints TRIGGER, REFERENCES, TRUNCATE, DELETE, UPDATE, SELECT, INS...
+5 dropboxed_adm... locations REFERENCES, INSERT, SELECT, UPDATE, DELETE, TRUNCATE, TRIG...
+6 dropboxed_adm... staff INSERT, SELECT, UPDATE, DELETE, TRUNCATE, REFERENCES, TRIG...
+7 dropboxed_adm... status_logs TRIGGER, INSERT, SELECT, UPDATE, DELETE, TRUNCATE, REFEREN...
+8 dropboxed_adm... users TRIGGER, REFERENCES, TRUNCATE, INSERT, DELETE, UPDATE, SEL...
+9 dropboxed_app attachments DELETE, UPDATE, SELECT, INSERT
+
+10 dropboxed_app complaint_assignme... DELETE, UPDATE, SELECT, INSERT
+
+11 dropboxed_app complaint_categories DELETE, INSERT, SELECT, UPDATE
+
+12 dropboxed_app complaints DELETE, UPDATE, SELECT, INSERT
+
+13 dropboxed_app locations SELECT, UPDATE, INSERT, DELETE
+
+14 dropboxed_app staff INSERT, SELECT, UPDATE, DELETE
+
+15 dropboxed_app status_logs UPDATE, INSERT, SELECT, DELETE
+
+16 dropboxed_app users DELETE, UPDATE, SELECT, INSERT
+
+17 dropboxed_view... attachments SELECT
+
+18 dropboxed_view... | complaint_assignme... SELECT
+
+19 dropboxed_view... complaint_categories SELECT
+
+20 dropboxed_view... complaints SELECT
+
+21 dropboxed_view... locations SELECT
+
+22 dropboxed_view... _ staff SELECT
+
+23 drophoxed_view.. status_logs SFI FCT
+
+### [A4] page 30 | Group 1 - DropBoxed | image #22
+“49 —O= 1. switen to tne reaa-onty viewer rote
+50 SET ROLE dropboxed_viewer ;
+isl
+52 -- 2. Attempt an unauthorized UPDATE using a valid column
+53 UPDATE dropboxed.compLlaints
+54 SET description = 'Unauthorized update test'
+55 WHERE complaint_id = 1;
+56
+Sin -- 3. Attempt an unauthorized DDL command
+58 CREATE DATABASE mal_db;
+59
+60 -- 4, Reset back to your session role
+61 RESET ROLE;
+Data Output Messages Notifications
+ERROR: permission denied for table complaints
+
+### [A4] page 32 | Group 1 - DropBoxed | image #23
+Captions on this page: Figure 3. Creation of PostgreSQL login accounts (event_owner and event_app). || Figure 4. Schema ownership and Flyway migration privileges assigned to event_owner. || Figure 5. Application privileges granted to event_app, including table. || Figure 6. Verification of PostgreSQL account attributes and assigned privileges.
+account_name a can_login a is_superuser a can_create_database a can_create_roles a
+name boolean boolean boolean boolean
+
+1 event_owner true false false false
+
+2 event_app true false false false
+
+### [A4] page 32 | Group 1 - DropBoxed | image #24
+schema_name a schema_owner a has_usage a has_create a
+name name boolean boolean
+1 school_event_management_... event_owner true true
+
+### [A4] page 32 | Group 1 - DropBoxed | image #25
+ER 8 IE
+i attendance DELETE
+2 attendance INSERT
+ey attendance SELECT
+4 attendance UPDATE
+5 audit_log INSERT
+6 audit_log SELECT
+‘7 event DELETE
+‘8 event INSERT
+9 event SELECT
+10 event UPDATE
+ne event_assignme... DELETE
+12 event_assignme... INSERT
+13 event_assignme... SELECT
+m4 event_assignme... UPDATE
+ey event_schedule DELETE
+16 event_schedule INSERT
+7 event_schedule SELECT
+we event_schedule UPDATE
+13 | participant DELETE
+20 participant INSERT
+
+### [A4] page 32 | Group 1 - DropBoxed | image #26
+a participant SELECT
+22 participant UPDATE
+23 role SELECT
+24 user_account INSERT
+Ey user_account SELECT
+26 user_account UPDATE
+7 venue DELETE
+“28 venue INSERT
+29° venue SELECT
+30 venue UPDATE
+
+### [A4] page 33 | Group 4 - Database Object                  Group Role         Assigned Privilege | image #27
+rolname a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean
+
+1 event_own... false false false
+
+2 event_app false false false
+
+### [A4] page 34 | Group 4 - Database Object                  Group Role         Assigned Privilege | image #28
+Captions on this page: Figure 1. Creation of PostgreSQL group roles and login accounts. || Figure 2. Role membership assignments and privilege grants.
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean boolean
+
+1 hb_admin false false false false
+
+2 hb_app true false false false
+
+3 hb_staff false false false false
+
+### [A4] page 35 | Group 5 - Database Object                 Group Role           Assigned Privileg | image #29
+table_name a role_name a privileges a
+name name text
+1 appointment_details hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+2 appointments hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+3 appointments hb_staff DELETE, INSERT, SELECT, UPDATE
+4 billing hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+5 billing hb_staff DELETE, INSERT, SELECT, UPDATE
+6 deleted_records hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+7 deleted_records hb_staff DELETE, INSERT, SELECT, UPDATE
+8 doctors hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+9 doctors hb_staff SELECT
+10 medical_notes hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+11 medical_notes hb_staff DELETE, INSERT, SELECT, UPDATE
+12 patient_password_res... hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+13 patient_password_res... hb_staff INSERT, SELECT, UPDATE
+14 patients hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+15 patients hb_staff DELETE, INSERT, SELECT, UPDATE
+
+### [A4] page 35 | Group 5 - Database Object                 Group Role           Assigned Privileg | image #30
+16 prescriptions hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+17 prescriptions hb_staff DELETE, INSERT, SELECT, UPDATE
+
+18 specialties hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+19 specialties hb_staff SELECT
+
+20 staff_password_resets hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+21 staff_password_resets hb_staff INSERT, SELECT, UPDATE
+
+22 staff_users hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+23 staff_users hb_staff SELECT, UPDATE
+
+24 visit_records hb_admin DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPDATE
+
+### [A4] page 37 | Group 5 - Database Object                 Group Role           Assigned Privileg | image #31
+Captions on this page: Figure 2. Role membership assignments and privilege grants. || Figure 3. Applied privilege restrictions.
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean boolean
+
+1 app_migration_grp false false false false
+
+2 app_readonly_grp false false false false
+
+3 app_runtime_grp false false false false
+
+4 shioricafe_app_login true false false false
+
+5 shioricafe_migration_lo... true false false false
+
+6 shioricafe_readonly_login true false false false
+
+### [A4] page 37 | Group 5 - Database Object                 Group Role           Assigned Privileg | image #32
+login_account a group_role a table_name a privileges a
+name name name text
+
+1 shioricafe_app_login app_runtime_grp category INSERT, SELECT, UPDATE
+2 shioricafe_app_login app_runtime_grp customer INSERT, SELECT, UPDATE
+3 shioricafe_app_login app_runtime_grp menu_item INSERT, SELECT, UPDATE
+4 shioricafe_app_login app_runtime_grp order INSERT, SELECT, UPDATE
+5 shioricafe_app_login app_runtime_grp order_discount INSERT, SELECT, UPDATE
+6 shioricafe_app_login app_runtime_grp order_discount_allocation INSERT, SELECT, UPDATE
+7 shioricafe_app_login app_runtime_grp order_item INSERT, SELECT, UPDATE
+8 shioricafe_app_login app_runtime_grp payment_attempt INSERT, SELECT, UPDATE
+9 shioricafe_app_login app_runtime_grp payment_refund INSERT, SELECT, UPDATE
+10 shioricafe_app_login app_runtime_grp payment_refund_item_allocati... INSERT, SELECT, UPDATE
+11 shioricafe_app_login app_runtime_grp payment_reversal INSERT, SELECT, UPDATE
+12 shioricafe_app_login app_runtime_grp payment_transaction INSERT, SELECT, UPDATE
+13 shioricafe_app_login app_runtime_grp provider_event INSERT, SELECT, UPDATE
+14 shioricafe_app_login app_runtime_grp reservation INSERT, SELECT, UPDATE
+15 shioricafe_app_login app_runtime_grp staff INSERT, SELECT, UPDATE
+16 shioricafe_app_login app_runtime_grp store_credit_ledger INSERT, SELECT, UPDATE
+17 shioricafe_app_login app_runtime_grp table INSERT, SELECT, UPDATE
+18 shioricafe_app_login app_runtime_grp v_order_item_summary SELECT
+
+19 shioricafe_app_login app_runtime_grp v_order_summary SELECT
+
+20 shioricafe_app_login app_runtime_grp v_payment_summary SELECT
+
+### [A4] page 37 | Group 5 - Database Object                 Group Role           Assigned Privileg | image #33
+21 shioricafe_migration_lo... app_migration_g... category DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE....
+22 shioricafe_migration_lo... app_migration_g... | customer DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+23 shioricafe_migration_lo... | app_migration_g... menu_item DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+24 shioricafe_migration_lo... app_migration_g... order DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+25 shioricafe_migration_lo... app_migration_g... order_discount DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE....
+26 shioricafe_migration_lo... app_migration_g... order_discount_allocation DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+27 shioricafe_migration_lo... app_migration_g... order_item DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE....
+28 shioricafe_migration_lo... app_migration_g... payment_attempt DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+29 shioricafe_migration_lo... app_migration_g... payment_refund DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE....
+30 shioricafe_migration_lo... app_migration_g... payment_refund_item_allocati.. DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+31 shioricafe_migration_lo... app_migration_g... payment_reversal DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE....
+32 shioricafe_migration_lo... app_migration_g... | payment_transaction DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+33 shioricafe_migration_lo... app_migration_g... provider_event DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE....
+34 shioricafe_migration_lo... app_migration_g... | reservation DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+35 shioricafe_migration_lo.. app_migration_g... staff DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+36 shioricafe_migration_lo... app_migration_g... store_credit_ledger DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+37 shioricafe_migration_lo... | app_migration_g... table DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+38 shioricafe_migration_lo... app_migration_g... | v_order_item_summary DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+39 shioricafe_migration_lo... app_migration_g... v_order_summary DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE....
+40 shioricafe_migration_lo... app_migration_g... | v_payment_summary DELETE, INSERT, OWNER, REFERENCES, SELECT, TRIGGER, TRUNCATE...
+41 shioricafe_readonly_login app_readonly_grp customer SELECT (created_at), SELECT (customer_id), SELECT (full_name)
+
+42 shioricafe_readonly_login  app_readonly_grp _. staff SELECT (created_at), SELECT (full_name), SELECT (role), SELECT (staff...
+43 shioricafe_readonly_login app_readonly_grp § v_order_item_summary SELECT
+
+44 shioricafe_readonly_login app_readonly_grp § v_order_summary SELECT
+
+45 shioricafe_readonly_login app_readonly_grp §v_payment_summary SELECT
+
+### [A4] page 38 | Group 6 - Database Object                    Group Role              Assigned Pr | image #34
+Captions on this page: Figure 3. Applied privilege restrictions.
+account a restricted_action a result a
+
+text text text
+1 PUBLIC CONNECT on grp03_project... Allowed
+2 PUBLIC USAGE on schema public Allowed
+3 hb_app DELETE on patients Allowed
+4 hb_app DELETE on appointments Allowed
+5 hb_app CREATE on schema public Denied
+) hb_app CREATE DATABASE Denied
+7 hb_admin_us... CREATE DATABASE Denied
+
+### [A4] page 39 | Group 6 - Database Object                    Group Role              Assigned Pr | image #35
+Captions on this page: Figure 3. Creation of PostgreSQL group roles and login accounts. || Figure 4. Role membership assignments and privilege grants. || Figure 5. Applied privilege restrictions.
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean boolean
+
+1 app_admin_grp false false false false
+
+2 app_readonly_grp false false false false
+
+3 app_runtime true false false false
+
+4 app_runtime_grp false false false false
+
+5 car_rental_dba true false false false
+
+6 car_rental_report true false false false
+
+### [A4] page 39 | Group 6 - Database Object                    Group Role              Assigned Pr | image #36
+loginaccount a group_role a tables_granted a privilege_types a
+name name bigint text
+1 app_runtime app_runtime_grp 17. ~DELETE, INSERT, SELECT, UPDATE
+2 car_rental_dba app_admin_grp 17 DELETE, INSERT, REFERENCES, SELECT, TRIGGER, TRUNCATE, UPD...
+Ss car_rental_rep... app_readonly_g... 15 | SELECT
+
+### [A4] page 39 | Group 6 - Database Object                    Group Role              Assigned Pr | image #37
+account a restricteg-action a res a
+1 PUBLIC CONNECT on car_rental_db Denied
+2 PUBLIC USAGE on schema public Denied
+3 app_runtime UPDATE on audit_log Denied
+4 app_runtime DELETE on audit_log Denied
+5 app_runtime DELETE on customer Denied
+6 app_runtime DELETE on rental Denied
+7 app_runtime CREATE on schema public Denied
+8 car_rental_rep... INSERT on vehicle Denied
+9 car_rental_rep... UPDATE on rental Denied
+10 car_rental_rep... SELECT customer.password_ha... Denied
+11 car_rental_rep... SELECT staff.password_hash Denied
+12 car_rental_rep... SELECT customer.email Denied
+
+### [A4] page 41 | Group 6 - Database Object                    Group Role              Assigned Pr | image #38
+Captions on this page: Figure 3. Creation of PostgreSQL group roles and login accounts. || Figure 4. Role membership assignments and privilege grants. || Figure 5. Applied privilege restrictions.
+78 SELECT rolname, rolcanlogin, rolsuper, rolcreatedb, rolcreaterole
+79 FROM pg_roles WHERE rolname LIKE 'ams_%' ORDER BY rolname;
+Data Output Messages Notifications
+Se -iO\|y €# BS) si sa
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean boolean
+1 ams_app true false false false
+2 ams_encoder true false false false
+3 ams_entry_grp false false false false
+4 ams_readonly_g... false false false false
+5 ams_runtime_grp false false false false
+6 ams_viewer true false false false
+
+### [A4] page 41 | Group 6 - Database Object                    Group Role              Assigned Pr | image #39
+login_account a group_role a table_name a privileges a
+
+name name name text
+1 ams_app ams_runtime_grp applicant DELETE, INSERT, SELECT, UPDA...
+72 ams_app ams_runtime_grp applicant_requirem.... DELETE, INSERT, SELECT, UPDA...
+3 ams_app ams_runtime_grp application DELETE, INSERT, SELECT, UPDA...
+4 ams_app ams_runtime_grp application_status SELECT
+5 ams_app ams_runtime_grp department DELETE, INSERT, SELECT, UPDA...
+6 ams_app ams_runtime_grp _ interview DELETE, INSERT, SELECT, UPDA...
+7 ams_app ams_runtime_grp position DELETE, INSERT, SELECT, UPDA...
+8 ams_app ams_runtime_grp = requirement DELETE, INSERT, SELECT, UPDA...
+9 ams_encoder ams_entry_grp applicant INSERT, SELECT
+10 ams_encoder ams_entry_grp applicant_requirem... INSERT, SELECT
+11 ams_encoder ams_entry_grp application INSERT, SELECT
+12 ams_encoder ams_entry_grp application_status SELECT
+13 ams_encoder ams_entry_grp department SELECT
+14 ams_encoder ams_entry_grp position SELECT
+15 ams_encoder ams_entry_grp requirement SELECT
+16 ams_viewer ams_readonly_g... applicant SELECT
+17 ams_viewer ams_readonly_g... applicant_requirem.... SELECT
+18 ams_viewer ams_readonly_g... application SELECT
+19 ams_viewer ams_readonly_g... application_status SELECT
+20 ams_viewer ams_readonly_g... department SELECT
+21 ams_viewer ams_readonly_g... interview SELECT
+22 ams_viewer ams_readonly_g... position SELECT
+7: ams_viewer ams_readonly_g... requirement SELECT
+
+### [A4] page 42 | Group 8 - Database Object            Group Role               Assigned Privilege | image #40
+account a resiricteg-action a res a
+1 PUBLIC CONNECT on grp07_appiic... Denied
+2 PUBLIC CREATE on schema public Denied
+3 ams_runtime_grp UPDATE on application_sta... Denied
+4 ams_runtime_grp DELETE on application_stat... Denied
+5 ams_runtime_grp §= TRUNCATE on applicant Denied
+6 ams_readonly_g... INSERT on applicant Denied
+7 ams_readonly_g... UPDATE on applicant Denied
+8 ams_readonly_g... DELETE on application Denied
+9 ams_entry_grp UPDATE on applicant Denied
+10 ams_entry_grp DELETE on applicant Denied
+11 ams_entry_grp SELECT on interview Denied
+12 ams_app CREATE on schema public Denied
+
+### [A4] page 43 | Group 8 - Database Object            Group Role               Assigned Privilege | image #41
+Captions on this page: Figure 3. Creation of PostgreSQL group roles and login accounts. || Figure 4. Role membership assignments and privilege grants. || Figure 5. Applied privilege restrictions.
+name a can_login a is_superuser a can_create_database a can_create_roles a
+name boolean boolean boolean boolean
+
+1 app_admin_grp false false false false
+
+2 app_readonly_g... false false false false
+
+3 app_runtime_grp _ false false false false
+
+4 catering_app true false false false
+
+### [A4] page 43 | Group 8 - Database Object            Group Role               Assigned Privilege | image #42
+Sa Ee es &
+group_role a login_account a
+name name
+
+| app_runtime_g... catering_app
+
+### [A4] page 44 | Group 9 - Database Object            Group Role             Assigned Privileges | image #43
+EE ES — Ew Es
+
+group_sole tablename assigned_privileges
+
+name a name a text a
+1 app_admin_grp admin INSERT, DELETE, UPDATE, SELE..
+2 app_admin_grp cancellation DELETE, INSERT, SELECT, UPDA_
+3 app_admin_grp customer UPDATE, INSERT, SELECT, DELE_
+4 app_admin_grp employee DELETE, UPDATE, SELECT, INSE...
+5 app_admin_grp event_assignm— DELETE, INSERT, SELECT, UPDA_
+6 app_admin_grp inventory SELECT, INSERT, DELETE, UPDA_
+7 app_admin_grp menu_item DELETE, INSERT, SELECT, UPDA_
+8 app_admin_grp package SELECT, UPDATE, DELETE, INSE...
+9 app_admin_grp payment DELETE, INSERT, SELECT, UPDA_
+10 app_admin_grp reservation DELETE, UPDATE, INSERT, SELE...
+11 app_admin_grp reservation_me...__- UPDATE, INSERT, DELETE, SELE...
+12 app_readonly_g... admin SELECT
+13 app_readonly_g... cancellation SELECT
+14 app_readonly_g... customer SELECT
+15 app_readonly_g.. employee SELECT
+16 app_readonly_g.. | event_assignm— |§ SELECT
+17 app_readonly_g.._ inventory SELECT
+18 app_readonly_g... menu_item SELECT
+19 app_readonly_g.. package SELECT
+20 app_readonly_g... payment SELECT
+21 app_readonly_g.. reservation SELECT
+22 app_readonly_g.. reservation_me. SELECT
+23 app_runtime_grp admin DELETE, UPDATE, SELECT, INSE_.
+24 app_runtime_grp cancellation DELETE, UPDATE, SELECT, INSE...
+25 app_runtime_grp customer UPDATE, INSERT, DELETE, SELE...
+26 app_runtime_grp employee DELETE, UPDATE, SELECT, INSE...
+27 app_runtime_grp event_assignm— §-: UPDATE, DELETE, SELECT, INSE...
+28 app_runtime_grp inventory UPDATE, INSERT, DELETE, SELE...
+29 app_runtime_grp menu_item SELECT, UPDATE, DELETE, INSE_.
+30 app_runtime_grp package UPDATE, DELETE, SELECT, INSE...
+31 app_runtime_grp payment INSERT, DELETE, UPDATE, SELE..
+32 app_runtime_grp reservation INSERT, SELECT, UPDATE, DELE_
+33 app_runtime_grp reservation.me. INSERT, SELECT, UPDATE, DELE_
+
+### [A4] page 45 | Group 9 - Database Object            Group Role             Assigned Privileges | image #44
+Captions on this page: Figure 3. PostgreSQL login accounts present on the server. Group 9’s application connects through the || Figure 4. Table privileges of the postgres account on the Group 9 application tables.
++= @vovae & Ea
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean boolean
+
+1 event_app true false false false
+
+2 event_own... true false false false
+
+3 postgres true true true true
+
+### [A4] page 45 | Group 9 - Database Object            Group Role             Assigned Privileges | image #45
+tablename a can_select a can_insert a can_update a can_delete a
+name boolean boolean boolean boolean
+
+1 attendance true true true true
+
+2 class_enrollmen... true true true true
+
+3 classes true true true true
+
+4 members true true true true
+
+5 membership_pl... true true true true
+
+6 memberships true true true true
+
+7 payments true true true true
+
+8 trainers true true true true
+
+### [A4] page 46 | Group 10 - PostgreSQL | image #46
+Captions on this page: Figure 5. Database and schema privileges and attributes of the postgres account (superuser, no restrictions
+privilege_check a has_permission a
+text boolean
+
+1 CONNECT on grp99_gy... true
+
+2 USAGE on schema pub... __— true
+
+3 CREATE in schema pub... true
+
+4 SUPERUSER true
+
+5 CREATEDB true
+
+6 CREATEROLE true
+
+### [A4] page 47 | Group 10 - PostgreSQL | image #47
+Captions on this page: Figure 3. Creation of PostgreSQL login accounts (event_owner and event_app). || Figure 4. Schema ownership and Flyway migration privileges assigned to event_owner.
+account_name a can_login a is_superuser a can_create_database a can_create_roles a
+name boolean boolean boolean boolean
+
+1 unisync_app true false false false
+
+2 unisync_auditor true false false false
+
+3 unisync_dba true false false false
+
+### [A4] page 48 | Group 10 - PostgreSQL | image #48
+Captions on this page: Figure 5. Application privileges granted to event_app, including table. || Figure 6. Verification of PostgreSQL account attributes and assigned privileges.
+schema_name schema_owner
+name cs name cs
+1 public pg_database_own...
+
+### [A4] page 48 | Group 10 - PostgreSQL | image #49
+account_name a table_name a privilege_type 6
+name name character varying
+
+1 unisync_runtime_g.. account DELETE
+2 unisync_runtime_g.. account INSERT
+3 unisync_runtime_g.. account SELECT
+4 unisync_runtime_g.. account UPDATE
+5 unisync_runtime_g.. event DELETE
+6 unisync_runtime_g.. event INSERT
+7 unisync_runtime_g.. event SELECT
+8 unisync_runtime_g.. event UPDATE
+9 unisync_runtime_g.. event_sched... DELETE
+10 unisync_runtime_g.. event_sched... INSERT
+11 unisync_runtime_g.. event_sched... SELECT
+12 unisync_runtime_g.. event_sched... UPDATE
+13 unisync_runtime_g.. membership DELETE
+14 unisync_runtime_g.. membership INSERT
+15 unisync_runtime_g.. membership SELECT
+16 unisync_runtime_g.. membership UPDATE
+17 unisync_runtime_g.. notification DELETE
+18 unisync_runtime_g.. notification INSERT
+19 unisync_runtime_g.. notification SELECT
+20 unisync_runtime_g.. notification UPDATE
+21 unisync_runtime_g... organization DELETE
+22 unisync_runtime_g.. organization INSERT
+23 unisync_runtime_g... organization SELECT
+24 unisync_runtime_g.. organization UPDATE
+25 unisync_runtime_g.. registration DELETE
+26 unisync_runtime_g.. registration INSERT
+27 unisync_runtime_g.. registration SELECT
+28 unisync_runtime_g.. registration UPDATE
+29 unisync_runtime_g.. venue DELETE
+30 unisync_runtime_g.. venue INSERT
+Total rows:32 Query complete 00:00:00.136
+
+### [A4] page 48 | Group 10 - PostgreSQL | image #50
+ee ee ee ee ee SEE
+rolname a rolsuper a rolcreatedb a rolcreaterole a rolcanlogin a
+name boolean boolean boolean boolean
+1 unisync_runtime_g.. false false false false
+2 unisync_app false false false true
+3 unisync_auditor false false false true
+4 unisync_dba false false false true
+
+### [A4] page 50 | Group 10 - PostgreSQL | image #51
+Captions on this page: Figure 3. Creation of PostgreSQL login accounts (event_owner and event_app). || Figure 4. Schema ownership and Flyway migration privileges assigned to event_owner. || Figure 5. Application privileges granted to event_app, including table.
+account_name a can_login a is_superuser a can_create_database a can_create_roles a
+name boolean boolean boolean boolean
+
+1 reserveit_owner __ true false false false
+
+#2 reserveit_app true false false false
+
+3 reserveit_repor.. _ true false false false
+
+4 reserveit_dba true false false false
+
+### [A4] page 50 | Group 10 - PostgreSQL | image #52
+schema_name schema_owner
+name cs name cs
+1 public pg_database_own...
+
+### [A4] page 51 | Group 1 - Expected            Actual | image #53
+Captions on this page: Figure 6. Verification of PostgreSQL account attributes and assigned privileges.
+ee ee A el a fe Se
+account_name a table_name a privilege_type a
+name name character varying
+1 app_runtime_grp app_user INSERT
+2 app_runtime_grp app_user SELECT
+3 app_runtime_grp department INSERT
+4 app_runtime_grp department SELECT
+5 app_runtime_grp material DELETE
+6 app_runtime_grp material INSERT
+7 app_runtime_grp material SELECT
+8 app_runtime_grp _ penalty INSERT
+9 app_runtime_grp _ penalty SELECT
+10 app_runtime_grp _— reservation INSERT
+11 app_runtime_grp _— reservation SELECT
+12 app_runtime_grp reservation_mater.. _ INSERT
+13 app_runtime_grp reservation_mater.. SELECT
+14 app_runtime_grp room DELETE
+15 app_runtime_grp room INSERT
+16 app_runtime_grp room SELECT
+17 app_runtime_grp _ staff INSERT
+18 app_runtime_grp __ staff SELECT
+
+### [A4] page 51 | Group 1 - Expected            Actual | image #54
+rolname a rolsuper a rolcreatedb a rolcreaterole a rolcanlogin a
+name boolean boolean boolean boolean
+
+1 reserveit_owner _ false false false true
+
+#2 reserveit_app false false false true
+
+3 reserveit_repor.. _ false false false true
+
+4 reserveit_dba false false false true
+
+### [A4] page 54 | Group 1 - Expected            Actual | image #55
+Captions on this page: Figure 6. Successful SELECT operation using student_app. || Figure 7. Successful INSERT operation using student_app.
+63 SET ROLE dropboxed_app;
+
+64
+
+65 SELECT current_user, complaint_id, category_id, description
+
+66 FROM dropboxed.compLaints;
+
+67_—sid|
+
+68 RESET ROLE;
+
+Data Output Messages _ Notifications
+
++ OerOrg S&S ££ i~ sa Showing rows:1to58 g © PageNo: 1 of1 i
+current_user a complaint_id , category_id , description ,
+name [PK] integer integer text
+
+1 postgres 1 3 Water smells like rotten eggs, especially from the bathroom shower.
+
+2 postgres 2 1 Water from the kitchen faucet is yellowish and smells of metal. We stopped using it for cooking.
+
+3 postgres 3 4 Pipe burst under the street outside our gate; water has been flowing for several hours.
+
+4 postgres 4 2 Water pressure has been low for three days. It takes 20 minutes to fill a single pail.
+
+5 postgres 5 1 Orange-brown water after the supply came back this afternoon. White clothes are getting stained in the laundry.
+
+6 postgres 6 1 Orange-brown water after the supply came back this afternoon. White clothes are getting stained in the laundry.
+
+i postgres Fi 4 Leak at the service pipe near the water meter. Water is pooling on the sidewalk in front of the house.
+
+8 postgres 8 2 Supply is intermittent; water stops completely in the afternoon and only returns late at night.
+
+9 postgres 9 1 Water from the kitchen faucet is yellowish and smells of metal. We stopped using it for cooking.
+
+10 postgres 10 1 Tap water comes out brown for the first few minutes every morning. There is visible sediment at the bottom of the...
+
+11 postgres 11 1 Cloudy water with small black particles. Our neighbours on the same street report the same problem.
+
+### [A4] page 54 | Group 1 - Expected            Actual | image #56
+71 INSERT INTO dropboxed.complaint_categories (category_name)
+72 VALUES ('Water Quality Test');]
+
+Data Output Messages Notifications
+
+RESET
+
+Query returned successfully in 70 msec.
+
+### [A4] page 55 | Group 2 - Account                                               Expected     Act | image #57
+Captions on this page: Figure 8. Denied UPDATE operation using student_viewer.
+78 UPDATE dropboxed.complaints
+
+7S, SET description = 'Unauthorized test update’
+80 WHERE complaint_id = 1;
+
+81
+
+Data Output Messages Notifications
+
+ERROR: permission denied for table complaints
+
+SQL state: 42501
+
+### [A4] page 56 | Group 2 - Account                                               Expected     Act | image #58
+Captions on this page: Figure 7. Successful SELECT operation using event_app. || Figure 8. Successful INSERT or UPDATE operation using event_app. || Figure 9. UPDATE and DELETE Privilege Verification
+La 1 Super Admin Manages user accounts and roles, monitors system activity, and views dashboards, reports and audit...
+aa 2 Event Organizer Creates and manages events, schedules, venue and staff assignments, and attendance
+
+### [A4] page 56 | Group 2 - Account                                               Expected     Act | image #59
+column_name a data_type _ @ is_nullable a column_default a
+name character varying character varying (3) character varying
+
+1 participant_id integer NO [null]
+
+2 student_number _ character varying NO [null]
+
+3 first_name character varying NO [null]
+
+4 last_name character varying NO [null]
+
+5 grade_level character varying YES [null]
+
+### [A4] page 57 | Group 4 - No.   Account       SQL Statement / Operation   Expected   Actual Resu | image #60
+Captions on this page: Figure 10. Restricted Privilege Verification
+| 1 BEGIN;
+
+2
+3 INSERT INTO school_event_management_db. participant
+4 (student_number, first_name, last_name, grade_level)
+5 VALUES
+6 ('TEST-ACT4-001', 'Activity', 'Tester', '12')
+7 RETURNING «;
+8
+9 UPDATE school_event_management_db.participant
+
+10 SET first_name = 'UpdatedTester'
+
+11 WHERE student_number = 'TEST-ACT4-001'
+
+12 RETURNING «;
+
+13
+
+14 ROLLBACK;|
+
+Data Output Messages Notifications
+
+ROLLBACK
+
+Query returned successfully in 73 msec.
+
+### [A4] page 57 | Group 4 - No.   Account       SQL Statement / Operation   Expected   Actual Resu | image #61
+1 BEGIN;
+2
+
+3 INSERT INTO school_event_management_db. participant
+4 (student_number, first_name, last_name, grade_level)
+5 VALUES
+6 ('TEST-ACT4-002', 'Activity', 'Tester', '12');
+7
+
+8 DELETE FROM school_event_management_db. participant
+9 WHERE student_number = 'TEST-ACT4-002'
+
+10 RETURNING +;
+
+11
+
+12 ROLLBACK;
+
+Data Output Messages Notifications
+
+ROLLBACK
+
+Query returned successfully in 61 msec.
+
+### [A4] page 57 | Group 4 - No.   Account       SQL Statement / Operation   Expected   Actual Resu | image #62
+1 CREATE TABLE school_event_management_db.test_access_control (
+2 id INT PRIMARY KEY
+= BF
+Data Output Messages Notifications
+ERROR: permission denied for schema school_event_management_db
+LINE 1: CREATE TABLE school_event_management_db.test_access_control ...
+A
+SQL state: 42501
+Character: 14
+
+### [A4] page 58 | Group 4 - No.   Account       SQL Statement / Operation   Expected   Actual Resu | image #63
+Captions on this page: Figure 1. Application account reads patient records. || Figure 2. Application account reads appointment records. || Figure 3. Update an appointment record
+account_used a patientid . first.name . lastname .
+name [PK] integer ? character varying (50) 7 character varying (50) 7
+1 hb_app 1 Ana Cruz
+2 hb_app 2 Pedro Penduko
+
+### [A4] page 58 | Group 4 - No.   Account       SQL Statement / Operation   Expected   Actual Resu | image #64
+account_used a appointmentid . patientid . doctorid . appointment_date . status .
+name [PK] integer 7 integer 7 integer 7 timestamp without time zone ? character varying (30) 7
+1 hb_app 1 1 1 2026-11-10 09:00:00 Scheduled
+2 hb_app 2 2 2 | 2026-11-10 10:30:00 Scheduled
+
+### [A4] page 58 | Group 4 - No.   Account       SQL Statement / Operation   Expected   Actual Resu | image #65
+account_used a appointment_id . patientid . doctorid . status .
+name [PK] integer 7 integer 7 integer 7 character varying (30) 7
+1 hb_app 1 1 1 Scheduled
+
+### [A4] page 59 | Group 5 - Expected          Actual | image #66
+Captions on this page: Figure 4. Permission denied for table specialties. || Figure 5. Application account reads doctor records. || Figure 6. Application account is denied access to the appointment details view under the current grants. || Figure 7. Application account is denied permission to create a database.
+vata bh mbes Sd INWLIIIVGLIVIio
+ERROR: permission denied for table specialties
+SQL state: 42501
+
+### [A4] page 59 | Group 5 - Expected          Actual | image #67
+account_used a doctor_id , first_name , lastname ,
+name [PK] integer character varying (50) character varying (50)
+
+1 hb_app 1. Maria Santos
+
+2 hb_app 2 Juan Reyes
+
+3 hb_app 3 Carlo Dizon
+
+### [A4] page 59 | Group 5 - Expected          Actual | image #68
+ERROR: permission denied for view appointment_details
+SQL state: 42501
+
+### [A4] page 59 | Group 5 - Expected          Actual | image #69
+ERROR: permission denied to create database
+SQL state: 42501
+
+### [A4] page 60 | Group 5 - Expected          Actual | image #70
+Captions on this page: Figure 1. Runtime account reads menu records.
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean boolean
+
+1 shioricafe_app_login true false false false
+
+2 shioricafe_migration_lo... true false false false
+
+3 shioricafe_readonly_login true false false false
+
+### [A4] page 61 | Group 5 - Expected          Actual | image #71
+Captions on this page: Figure 2. Insert a valid walk-in reservation. || Figure 3. Insert an overlapping reservation on the same table. || Figure 4. Read-only account reads an approved reporting view. || Figure 5. Read-only account attempt to update reservations.
+menu_item_id . item.name . currentprice . stock_status .
+[PK] bigint / text / numeric (10,2) / text /
+
+1 1 Yuzu Honey T... 135.00 In Stock
+
+2 2  Genmaicha 130.00 In Stock
+
+3 3 Matcha 160.00 = In Stock
+
+4 4 Spanish Latte 140.00 ‘In Stock
+
+5 5  Hojicha Latte 150.00 ‘In Stock
+
+6 6 Onigiri 95.00 In Stock
+
+7 7 Dorayaki 110.00 In Stock
+
+8 8 Castella Cake 120.00 In Stock
+
+### [A4] page 61 | Group 5 - Expected          Actual | image #72
+account_used a reservation_id . table_id . reservation_start_at . reservation_end_at . Status .
+name [PK] bigint 7 bigint 7 timestamp with time zone 7 timestamp with time zone 7 text 7
+1 shioricafe_app_lo... 1 10 2026-11-06 19:49:00+08 2026-11-06 20:49:00+08 Occupi...
+
+### [A4] page 61 | Group 5 - Expected          Actual | image #73
+ERROR: conflicting key value violates exclusion constraint "ex_reservation_no_overlap"
+
+Key (table_id, tstzrange(reservation_start_at, reservation_end_at, '[)'::text))=(10, ["2026-11-06 20:19:00+08","2026-11-06 21:19:00+08")) conflicts with existing
+key (table_id, tstzrange(reservation_start_at, reservation_end_at, '[)'::text))=(10, ["2026-11-06 19:49:00+08","2026-11-06 20:49:00+08")).
+
+SQL state: 23P01
+
+Detail: Key (table_id, tstzrange(reservation_start_at, reservation_end_at, '[)'::text))=(10, ["2026-11-06 20:19:00+08","2026-11-06 21:19:00+08")) conflicts with
+existing key (table_id, tstzrange(reservation_start_at, reservation_end_at, '[)'::text))=(10, ["2026-11-06 19:49:00+08","2026-11-06 20:49:00+08")).
+
+### [A4] page 61 | Group 5 - Expected          Actual | image #74
+order_id a reservation_id a table_id a order_type a preparation_status a gross_order_amount a currency a voided_at a created_at a
+bigint bigint bigint text text numeric (12,2) character (3) timestamp with time zone timestamp with time zone
+
+### [A4] page 61 | Group 5 - Expected          Actual | image #75
+ERROR: permission denied for table reservation
+SQL state: 42501
+
+### [A4] page 61 | Group 5 - Expected          Actual | image #76
+ERROR: permission denied for table staff
+SQL state: 42501
+
+### [A4] page 62 | Group 6 - Expected     Actual | image #77
+ERROR: permission denied to create database
+SQL state: 42501
+
+### [A4] page 63 | Group 6 - Expected     Actual | image #78
+Captions on this page: Figure 6. Successful SELECT operation using app_runtime. || Figure 7. Successful INSERT operation using app_runtime. || Figure 8. Denied UPDATE operation using car_rental_report. || Figure 9. Denied CREATE DATABASE operation using an ordinary account.
+current_user a vehicle_id , plate_number , make , model , status ,
+name [PK] integer character varying (30) character varying (100) character varying (100) character varying (30)
+
+1 app_runtime 1  DEF-2345 Toyota Fortuner Available
+
+2 app_runtime 2  ABC-1234 Toyota Vios Available
+
+Ss app_runtime 3. GHI-3456 Toyota HiAce Available
+
+4 app_runtime 4  DEF-2346 Mitsubishi Montero Available
+
+5 app_runtime 5 JKL-4568 Ford Ranger Available
+
+6 app_runtime 6 JKL-4567 Toyota Hilux Available
+
+7 app_runtime 7 ~~ GHI-3457 Nissan Urvan Available
+
+8 app_runtime 8 ABC-1235 Honda City Available
+
+### [A4] page 63 | Group 6 - Expected     Actual | image #79
+current_user a audit_id . action_type , table_name .
+name [PK] integer 7 character varying (100) 7 character varying (100) 7
+1 app_runtime i) | ULES vehicle
+
+### [A4] page 63 | Group 6 - Expected     Actual | image #80
+10 |RESET ROLE;
+
+11
+
+12 SET ROLE car_rental_report;
+
+13
+
+14 UPDATE vehicle SET status = 'Maintenance' WHERE vehicle_id = 1;
+Data Output Messages’ Notifications
+
+ERROR: permission denied for table vehicle
+
+SQL state: 42501
+
+### [A4] page 64 | Group 7 - Expected     Actual | image #81
+14 CREATE DATABASE test_db;
+
+Data Output Messages’ Notifications
+
+ERROR: permission denied to create database
+SQL state: 42501
+
+### [A4] page 65 | Group 7 - Expected     Actual | image #82
+Captions on this page: Figure 6. Successful SELECT operation using ams_app. || Figure 7. Successful INSERT operation using ams_app. || Figure 8. Denied UPDATE operation using ams_viewer.
+current_user a applicant_id , first_name , lastname , email ,
+name [PK] integer character varying (50) character varying (50) character varying (100)
+1 ams_app 1. Maria Santos maria.santos@example.com
+2 ams_app 2 Juan Dela Cruz juan.delacruz@example.com
+Ss ams_app 3 Angela Reyes angela.reyes@example.com
+4 ams_app 4 Mark Villanueva mark.villanueva@example.c...
+5 ams_app 5 Katrina Garcia katrina.garcia@example.com
+6 ams_app 6 Paolo Mendoza paolo.mendoza@example.c...
+7 ams_app 7 Jasmine Torres jasmine.torres@example.com
+8 ams_app 8 Carlo Ramos carlo.ramos@example.com
+9 ams_app 9 Bianca Aquino bianca.aquino@example.com
+10 ams_app 10 Rafael Lim rafael.lim@example.com
+
+### [A4] page 65 | Group 7 - Expected     Actual | image #83
+current_user a department_id . department_name . description .
+name [PK] integer 7 character varying (100) 7 text 7
+1 ams_app 6 Legal Services Handles contracts and complian...
+
+### [A4] page 66 | Group 8 - Expected     Actual | image #84
+Captions on this page: Figure 9. Denied CREATE DATABASE operation using an ordinary account.
+120 SET ROLE ams_viewer;
+
+121 UPDATE applicant SET phone = '09999999999' WHERE applicant_id = 1;
+Data Output Messages Notifications
+
+ERROR: permission denied for table applicant
+
+SQL state: 42501
+
+### [A4] page 66 | Group 8 - Expected     Actual | image #85
+140 CREATE DATABASE test_db;
+
+Data Output Messages’ Notifications
+
+ERROR: permission denied to create database
+SQL state: 42501
+
+### [A4] page 67 | Group 8 - Expected     Actual | image #86
+Captions on this page: Figure 6. Successful SELECT operation using catering_app. || Figure 7. Successful INSERT operation using catering_app. || Figure 8. Denied UPDATE operation using app_readonly_grp.
+menu_item_id ] tem_name : , description , category , price ,
+[PK] integer character varying (100) text character varying (50) numeric (10,2)
+1 1. Chicken Adobo Soy-vinegar braised chicken Main Course 180.00
+2 2 | Pancit Canton Stir-fried noodles with vegetab_ Noodles 130.00
+3 3 Leche Flan Caramel custard dessert Dessert 85.00
+4 4 Beef Caldereta Beef stew with tomato sauce Main Course 240.00
+5 5 Iced Tea Chilled brewed tea Beverage 45.00
+
+### [A4] page 67 | Group 8 - Expected     Actual | image #87
+1
+
+2
+
+3
+
+4
+
+5
+Data Output Messages Notifications
+INSERT © 1
+
+Query returned successfully in 30 msec.
+
+### [A4] page 68 | Group 9 - Expected     Actual | image #88
+Captions on this page: Figure 9. Denied CREATE DATABASE operation using an ordinary account.
+1
+
+2
+
+3
+
+4
+
+5
+Data Output Messages Notifications
+
+ERROR: permission denied for table customer
+SQL state: 42501
+
+### [A4] page 68 | Group 9 - Expected     Actual | image #89
+ERROR: permission denied to create database
+
+### [A4] page 69 | Group 9 - Expected     Actual | image #90
+Captions on this page: Figure 9.1 Successful SELECT operation using the postgres account. || Figure 9.2 Successful INSERT operation using the postgres account || Figure 9.3 Denied DELETE of a membership plan still referenced by memberships (foreign key || Figure 9.4 Denied SELECT operation using an unauthorized account (event_app).
+member_id firstname . lastname . email . contact_number . @mergency_contact . status . trainerid .
+
+[PK] integer 7 character varying (100) 7 character varying (100) 7 character varying (150) 7 character varying (20) 7 character varying (20) 7 character varying (20) 7 integer 7
+1 2 Michael Torres michael@gmail.com 09221234567 09231234567 Active 2
+2 3 Sarah Mendoza sarah@gmail.com 09241234567 09251234567 Active 3
+3 4 Kevin Flores kevin@gmail.com 09261234567 09271234567 Active 1
+4 5 Angela Ramos angela@gmail.com 09281234567 09291234567 Active [null]
+5 6 Sean Buerano sean@gmail.com 09235603720 mamako Active 1
+6 1 Daniel Garcia daniel@gmail.com 09201234567 09211234567 Inactive 1
+
+### [A4] page 69 | Group 9 - Expected     Actual | image #91
+1 INSERT INTO trainers (first_name, last_name, specialty, contact_number|
+2 VALUES ('Test', 'Trainer', 'Boxing', '09170000000') ;
+
+Data Output Messages Notifications
+
+INSERT 0 1
+
+Query returned successfully in 49 msec.
+
+### [A4] page 69 | Group 9 - Expected     Actual | image #92
+1
+
+Data Output Messages Notifications
+
+ERROR: update or delete on table "membership_plans" violates foreign key constraint "memberships_plan_id_fkey" on table "memberships"
+Key (plan_id)=(3) is still referenced from table "memberships".
+
+SQL state: 23503
+
+Detail: Key (plan_id)=(3) is still referenced from table "memberships".
+
+### [A4] page 70 | Group 9 - Expected     Actual | image #93
+Captions on this page: Figure 9.5 CREATE DATABASE operation allowed for the postgres account (no restriction).
+1
+
+2
+
+3
+
+Data Output Messages Notifications
+ERROR: permission denied for table members
+SQL state: 42501
+
+### [A4] page 70 | Group 9 - Expected     Actual | image #94
+1 CREATE DATABASE test_db;
+Data Output Messages Notifications
+CREATE DATABASE
+
+Query returned successfully in 925 msec.
+
+### [A4] page 71 | Group 9 - Expected     Actual | image #95
+Captions on this page: Figure 6. Successful SELECT operation using reserveit_app || Figure 7. Successful INSERT operation using reserveit_app . || Figure 8. Denied UPDATE operation using ams_viewer. || Figure 9. Denied CREATE DATABASE operation using an ordinary account.
+room_id 7 foomname — Y building Y capacity Y room_type , status Y
+[PK] bigint character varying (50) character varying (50) integer character varying (20) character varying (20)
+
+1 1 Room101 Main Building 40 CLASSROOM AVAILABLE
+
+2 2 | Room 102 Main Building 40 CLASSROOM AVAILABLE
+
+3 3 Room 201 Main Building 35 CLASSROOM AVAILABLE
+
+4 4 Computer Lab 1 Technology Hall 30 LABORATORY AVAILABLE
+
+5 5 Computer Lab 2 Technology Hall 30 LABORATORY AVAILABLE
+
+6 6 Conference Room A Admin Building 20 CONFERENCE AVAILABLE
+
+7 7 ‘Function Hall Admin Building 120 CONFERENCE AVAILABLE
+
+### [A4] page 71 | Group 9 - Expected     Actual | image #96
+1 INSERT INTO room (room_name, building, capacity, room_type, status)
+2 VALUES ('Lab 302', ‘IT Building', 45, 'LABORATORY', 'AVAILABLE"') 5
+Data Output Messages Notifications
+
+INSERT © 1
+
+Query returned successfully in 35 msec.
+
+### [A4] page 71 | Group 9 - Expected     Actual | image #97
+3 UPDATE room SET capacity = 50 WHERE room_name = 'Lab 301';
+4
+
+5 RESET ROLE;
+
+Data Output Messages Notifications
+
+ERROR: permission denied for table room
+
+SQL state: 42501
+
+### [A4] page 71 | Group 9 - Expected     Actual | image #98
+5 CREATE DATABASE test_db;
+
+6
+
+7 RESET ROLE;
+
+Data Output Messages Notifications
+
+ERROR: CREATE DATABASE cannot run inside a transaction block
+SQL state: 25001
+
+### [A4] page 73 | Group 9 - Expected     Actual | image #99
+Captions on this page: Figure 7. Successful INSERT operation using reserveit_app . || Figure 8. Denied UPDATE operation using ams_viewer. || Figure 9. Denied CREATE DATABASE operation using an ordinary account.
+Gell) een ||) 2 |e 2 |G y ||| 7 | onauie | status ,
+[PK] integer integer character varying (150) text integer numeric (10,7) numeric (10,7) character varying (30)
+1 1 1 Blue Eagle Gym Blue Eagle Gym, Ateneo de Manila University, Katipunan Ave, Quezon City 2000 14.6409000 121.0790000 active
+2 2 1 Rizal Library Function Room Rizal Library, Ateneo de Manila University, Katipunan Ave, Loyola Heights, Quezon City 120 14.6401000 121.0776000 active
+4] 3 2 Leong Hall Auditorium Leong Hall, Ateneo de Manila University, Katipunan Ave, Loyola Heights, Quezon City 300 14.6395000 121.0783000 active
+4 4 2 UP Film Institute Videotheque UP Film Institute, Magsaysay Ave, UP Diliman, Quezon City 150 14.6564000 121.0706000 active
+5 5 3 Leong Hall Auditorium Leong Hall, Ateneo de Manila University, Katipunan Ave, Loyola Heights, Quezon City 300 14.6395000 121.0783000 active
+6 6 13. Sunken Garden Sunken Garden, Roxas Ave, UP Diliman, Quezon City 1500 14.6555000 121.0707000 active
+7 7 13 Quezon Memorial Circle Amphitheater Quezon Memorial Circle, Elliptical Rd, Diliman, Quezon City 2000 14.6516000 121.0494000 active
+8 8 14 Palma Hall Lecture Room Palma Hall, Roxas Ave, UP Diliman, Quezon City 100 14.6545000 121.0716000 active
+9 i) 14 Melchor Hall Engineering Theater Melchor Hall, Velasquez St, UP Diliman, Quezon City 250 14.6486000 121.0685000 active
+10 10 15 | Bahay ng Alumni Bahay ng Alumni, Magsaysay Ave, UP Diliman, Quezon City 250 14.6535000 121.0722000 active
+11 ant 25 Henry Sy Sr. Hall Auditorium Henry Sy Sr. Hall, De La Salle University, 2401 Taft Ave, Malate, Manila 400 14.5657000 120.9937000 active
+12 12 25 Yuchengco Hall Function Room Yuchengco Hall, De La Salle University, 2401 Taft Ave, Malate, Manila 350 14.5642000 120.9933000 active
+13 13 26 Enrique Razon Sports Center Enrique Razon Sports Center, De La Salle University, Taft Ave, Malate, Manila 1200 14.5645000 120.9938000 active
+14 14 26 SMX Convention Center Manila SMX Convention Center, Seashell Lane, Mall of Asia Complex, Pasay City 2000 14.5352000 120.9811000 active
+15 15 27  Yuchengco Hall Function Room Yuchengco Hall, De La Salle University, 2401 Taft Ave, Malate, Manila 350 14.5642000 120.9933000 active
+16 16 37 UST Plaza Mayor Plaza Mayor, University of Santo Tomas, Espafia Blvd, Sampaloc, Manila 2000 14.6097000 120.9894000 active
+7 7 37 Thomas Aquinas Research Complex Auditori.. Thomas Aquinas Research Complex, University of Santo Tomas, Espafia Blvd, Sampaloc, M... 250 14.6104000 120.9887000 active
+18 18 38 | Thomas Aquinas Research Complex Auditori.. | Thomas Aquinas Research Complex, University of Santo Tomas, Espafia Blvd, Sampaloc, M... 250 14.6104000 120.9887000 active
+19 19 38 UST Plaza Mayor Plaza Mayor, University of Santo Tomas, Espafia Blvd, Sampaloc, Manila 2000 14.6097000 120.9894000 active
+20 20 39 | UST Quadricentennial Pavilion Quadricentennial Pavilion, University of Santo Tomas, Espajia Blvd, Sampaloc, Manila 4000 14.6108000 120.9896000 active
+21 21 49 FEU Tech Multipurpose Hall FEU Institute of Technology, P. Paredes St, Sampaloc, Manila 300 14.6044000 120.9871000 active
+22 22 49 FEU Auditorium FEU Auditorium, Nicanor Reyes St cor. Morayta St, Sampaloc, Manila 1000 14.6038000 120.9863000 active
+23 23 50 FEU Tech Multipurpose Hall FEU Institute of Technology, P. Paredes St, Sampaloc, Manila 300 14.6044000 120.9871000 active
+24 24 50 National Museum of Fine Arts Hall National Museum of Fine Arts, Padre Burgos Ave, Ermita, Manila 150 14.5870000 120.9815000 active
+25 25 51 FEU Auditorium FEU Auditorium, Nicanor Reyes St cor. Morayta St, Sampaloc, Manila 1000 14.6038000 120.9863000 active
+26 26 61 Mapua Intramuros Function Hall Mapua University, Muralla St, Intramuros, Manila 300 14.5906000 120.9759000 active
+27 27 61 Circuit Makati Event Hall Circuit Makati, Hippodromo St, Barangay Carmona, Makati City 500 14.5675000 121.0140000 active
+28 28 62 Fort Santiago Plaza Moriones Fort Santiago, Intramuros, Manila 500 14.5959000 120.9669000 active
+29 29 62 Bahay Tsinoy Museum Hall Bahay Tsinoy, Anda Circle cor. Cabildo St, Intramuros, Manila 100 14.5898000 120.9712000 active
+30 30 63 Mapua Intramuros Function Hall Mapua University, Muralla St, Intramuros, Manila 300 14.5906000 120.9759000 active
+
+### [A4] page 73 | Group 9 - Expected     Actual | image #100
+eS ee OO Ss es ON
+Query Query History
+
+i SET ROLE unisync_app;
+
+2 INSERT INTO venue (account_id, venue_name, Location, capacity, status)
+
+3 VALUES (1, ‘Auditorium B', ‘Main Campus', 150, ‘active');
+
+4 RESET ROLE;
+
+Data Output Messages Notifications
+
+RESET
+
+Query returned successfully in 38 msec.
+
+### [A4] page 73 | Group 9 - Expected     Actual | image #101
+1 SET ROLE unisync_auditor;
+
+2 UPDATE venue SET capacity = 200 WHERE venue_name = ‘Auditorium B';
+3 RESET ROLE;
+
+Data Output Messages Notifications
+
+ERROR: permission denied for table venue
+
+SQL state: 42501
+
+### [A4] page 73 | Group 9 - Expected     Actual | image #102
+1 SET ROLE unisync_app;
+
+2 CREATE DATABASE unauthorized_db;
+
+3 RESET ROLE;
+
+Data Output Messages Notifications
+
+ERROR: CREATE DATABASE cannot run inside a transaction block
+SQL state: 25001
+
+### [A4] page 74 | Group 11 - Expected           Actual | image #103
+Captions on this page: Figure 6. Successful SELECT operation using reserveit_app || Figure 7. Successful INSERT operation using reserveit_app .
+il SET ROLE reserveit_app;
+
+2 INSERT INTO reservation (user_id, room_id, purpose, reservation_date, start_time, end_time, status)
+3 VALUES (1, 1, ‘Class Activity', CURRENT_DATE, '09:00:00', '11:00:00', 'PENDING');
+
+4 RESET ROLE;
+
+Data Output Messages Notifications
+
+RESET
+
+Ouerv returned ciucceccefilly gn S7 meec.
+
+### [A4] page 75 | Group 11 - Expected           Actual | image #104
+Captions on this page: Figure 8. Denied UPDATE operation using ams_viewer. || Figure 9. Denied CREATE DATABASE operation using an ordinary account.
+1 SET ROLE reserveit_reporter;
+
+2 UPDATE reservation SET status = 'APPROVED' WHERE reservation_id = 1;
+3 RESET ROLE;
+
+Data Output Messages Notifications
+
+ERROR: permission denied for table reservation
+
+SQL state: 42501
+
+### [A4] page 75 | Group 11 - Expected           Actual | image #105
+3 UPDATE room SET capacity = 50 WHERE room_name = 'Lab 301';
+4
+
+5 RESET ROLE;
+
+Data Output Messages Notifications
+
+ERROR: permission denied for table room
+
+SQL state: 42501
+
+### [A4] page 75 | Group 11 - Expected           Actual | image #106
+1 SET ROLE reserveit_app;
+
+2 CREATE DATABASE test_db;
+
+3 RESET ROLE;
+
+Data Output Messages Notifications
+
+ERROR: CREATE DATABASE cannot run inside a transaction block
+SQL state: 25001

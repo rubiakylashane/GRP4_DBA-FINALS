@@ -1,0 +1,1607 @@
+EX_A6_G03 - EXECUTION EVIDENCE TRANSCRIBED FROM SCREENSHOTS
+Activity 6 - Backup and Recovery (pg_dump, pg_restore, checksums, restore checks)
+Group: G03 (PAWPAW). Source: A6_G03_Report.pdf (screenshots as originally submitted).
+
+HOW THIS FILE WAS MADE: each block below is OCR text read from a screenshot embedded in the submitted PDF.
+It is a transcription, not a re-run. Original screenshots remain in the PDF at the page shown.
+OCR can misread characters (digits, underscores, '...' truncations from pgAdmin). Verify any number
+against the original screenshot before relying on it. Nothing here was re-executed or edited.
+==============================================================================
+
+### [A6] page 15 | Group 2 - Backup Details | image #0
+PS C:\Users\rubia\Downloads\Group 2> Get-Item “$HOME\db_backups\group2\grpe2_event_management_db_activity6é.dump
+“| Select-Object Name, Length, LastwriteTime
+
+Name Length LastwriteTime
+
+grp02_event_management_db activity6.dump 37785 11/6/2026 12:10:02 PM
+
+### [A6] page 16 | Group 4 - Backup Details | image #1
+Windows PowerShell
+
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+PS C:\WINDOWS\system32> & "C:\Program Files\PostgreSQL\18\bin\pg_restore.exe" --List "$HOME\db_backups\group2\grp02_even
+t_management_db_activity6.dump"
+
+!
+
+; Archive created at 2026-11-06 12:09:58
+
+: dbname: grp02_event_management_db
+
+: TOC Entries: 99
+
+: Compression: gzip
+
+: Dump Version: 1.16-0
+
+A Format: CUSTOM
+
+: Integer: 4 bytes
+
+: Offset: 8 bytes
+
+: Dumped from database version: 18.6
+
+: Dumped by pg_dump version: 18.6
+
+i
+
+!
+
+; Selected TOC Entries:
+
+'
+
+7; 2615 19234 SCHEMA - school_event_management_db event_owner
+
+5424; © © ACL - SCHEMA school_event_management_db event_owner
+
+2; 3079 19235 EXTENSION - btree_gist
+
+5425; © © COMMENT - EXTENSION btree_gist
+
+237; 1259 20100 TABLE school_event_management_db attendance event_owner
+
+5426; © © ACL school_event_management_db TABLE attendance event_owner
+
+236; 1259 20099 SEQUENCE school_event_management_db attendance_attendance_id_seq event_owner
+5427; © © ACL school_event_management_db SEQUENCE attendance_attendance_id_seq event_owner
+239; 1259 20125 TABLE school_event_management_db audit_log event_owner
+
+5428; © © ACL school_event_management_db TABLE audit_log event_owner
+
+238; 1259 20124 SEQUENCE school_event_management_db audit_log_log_id_seq event_owner
+
+5429; © © ACL school_event_management_db SEQUENCE audit_log_log_id_seq event_owner
+
+231; 1259 20037 TABLE school_event_management_db event event_owner
+
+5430; © © ACL school_event_management_db TABLE event event_owner
+
+235; 1259 20084 TABLE school_event_management_db event_assignment event_owner
+
+5431; © © ACL school_event_management_db TABLE event_assignment event_owner
+
+234; 1259 20083 SEQUENCE school_event_management_db event_assignment_assignment_id_seq event_owner
+5432; © © ACL school_event_management_db SEQUENCE event_assignment_assignment_id_seq event_owner
+
+### [A6] page 17 | Group 4 - Backup Details | image #2
+PS C:\xampp\htdocs\GRP@3_PROJECTDB> $hbBackupFile = Join-Path $env:USERPROFILE “DBA Backups\HealthBridge\grpe@3 |
+rojectdb activity6 20261107 9@02026.dump"
+
+>>
+
+>> Get-Item $hbBackupFile |
+
+>> Select-Object Name, Length, LastwWriteTime |
+
+>> Format-Table -AutoSize
+
+Name Length LastwriteTime
+grpe3_projectdb activity6 20261107 002026.dump 46886 11/7/2026 12:20:35 AM
+
+### [A6] page 17 | Group 4 - Backup Details | image #3
+PS C:\xampp\htdocs\GRP@3_PROJECTDB> & “C:\Program Files\PostgreSQL\18\bin\pg restore.exe" --list "“$hbBackupFile"
+5
+
+3; Archive created at 2026-11-07 00:20:26
+
+: dbname: grp03_projectdb
+
+2 TOC Entries: 132
+
+: Compression: gzip
+
+: Dump Version: 1.16-0
+
+2 Format: CUSTOM
+
+: Integer: 4 bytes
+
+2 Offset: 8 bytes
+
+: Dumped from database version: 18.6
+
+: Dumped by pg dump version: 18.6
+
+5
+
+5
+
+3; Selected TOC Entries:
+
+I
+
+5209; @ @ ACL - SCHEMA public pg database _owner
+
+2; 3079 18972 EXTENSION - pgcrypto
+
+5210; @ @ COMMENT - EXTENSION pgcrypto
+
+227; 1259 19055 TABLE public appointments postgres
+5211; @ @ ACL public TABLE appointments postgres
+
+223; 1259 19022 TABLE public doctors postgres
+
+5212; @ @ ACL public TABLE doctors postgres
+
+225; 1259 19041 TABLE public patients postgres
+
+5213; @ @ ACL public TABLE patients postgres
+
+221; 1259 19011 TABLE public specialties postgres
+
+5214; @ @ ACL public TABLE specialties postgres
+
+242; 1259 19241 VIEW public appointment_details postgres
+5215; @ @ ACL public TABLE appointment_details postgres
+
+### [A6] page 17 | Group 4 - Backup Details | image #4
+database_name a application_tables a application_views a
+name bigint bigint
+1 hb_restore_test 11 2
+
+### [A6] page 19 | Group 4 - Backup Details | image #5
+PS C:\xampp\htdocs\SHIORIcafe> $shioriBackupDir = Join-Path $env:USERPROFILE “DBA Backups\SHIORIcafe™
+>> New-Item -ItemType Directory -Path $shioriBackupDir -Force | Out-Null
+
+>>
+
+>> $shioriStamp = Get-Date -Format “yyyyMMdd_HHmmss™
+
+>> $shioriBackupFile = Join-Path $shioriBackupDir “grp10 shioricafedb activity6 $shioriStamp.dump™
+>>
+
+>> if (Test-Path $shioriBackupFile) {
+
+>> throw “Backup file already exists. Run again to generate a new timestamp.”
+
+>> }
+
+>>
+
+>> & "C:\Program Files\PostgreSQL\18\bin\pg dump.exe™ ~
+
+>> -h localhost -p 5432 -U postgres -W ~
+
+>> -d grp10@ shioricafedb ~
+
+>> --format=custom ~
+
+>> --verbose ~
+
+>> --file="$shioriBackupFile"
+
+>>
+
+>> $shioriBackupExitCode = $LASTEXITCODE
+
+>> Write-Host “Backup exit code: $shioriBackupExitCode"
+
+>> Write-Host “Backup file: $shioriBackupFile"
+
+### [A6] page 19 | Group 4 - Backup Details | image #6
+Backup exit code: @
+
+### [A6] page 19 | Group 4 - Backup Details | image #7
+Backup file: C:\Users\Roxanne\DBA Backups\SHIORIcafe\grp10 shioricafedb activity6 20261107 034500.dump
+PS _C:\xampp\htdocs\SHIORIcafe> Get-Item $shioriBackupFile |
+
+>> Select-Object Name, Length, LastwriteTime, FullName |
+
+>> Format-List
+
+>>
+
+>> Get-FileHash -Path $shioriBackupFile -Algorithm SHA256 |
+
+>> Format-List Algorithm, Hash
+
+Name : grp1@_shioricafedb_activity6 20261107 _034500.dump
+
+Length : 89973
+
+LastwriteTime : 11/7/2026 3:45:09 AM
+
+FullName : C:\Users\Roxanne\DBA_Backups\SHIORIcafe\grp1@ shioricafedb_ activity6 20261107 _034500.dump
+
+### [A6] page 20 | Group 6 - Backup Details | image #8
+PS C:\xampp\htdocs\SHIORIcafe> & "C:\Program Files\PostgreSQL\18\bin\pg restore.exe™ ~
+>> --list “$shioriBackupFile“
+
+>>
+
+>> Write-Host “Archive inspection exit code: $LASTEXITCODE”
+I
+
+3; Archive created at 2026-11-07 03:45:00
+
+; dbname: grp10 shioricafedb
+
+; TOC Entries: 208
+
+: Compression: gzip
+
+: Dump Version: 1.16-0
+
+2 Format: CUSTOM
+
+2 Integer: 4 bytes
+
+; Offset: 8 bytes
+
+: Dumped from database version: 18.6
+
+: Dumped by pg dump version: 18.6
+
+I
+
+### [A6] page 20 | Group 6 - Backup Details | image #9
+2437; 826 18970 DEFAULT ACL - DEFAULT PRIVILEGES FOR FUNCTIONS app migration | grp
+Archive inspection exit code: @
+
+### [A6] page 21 | Group 6 - Backup Details | image #10
+@ (base) Anajoy@Joanns—MacBook-Air group6 % pg_dump —-U car_rental_backup —-h localhost -p 5432 -Fc -d car_rental_db -f car_rental
+_db_activity6.dump
+Password:
+
+### [A6] page 21 | Group 6 - Backup Details | image #11
+® (base) Anajoy@Joanns—MacBook-Air group6 % ls -LhT car_rental_db_activity6.dump
+Shasum -a 256 car_rental_db_activity6.dump
+—rw-r--r--@ 1 Anajoy staff 77K Nov’ 6 12:51:00 2026 car_rental_db_activity6.dump
+836cb63a96b4d22a692ebe38a0984d8d3af4b82b3dc1d816a51b9bcea529051c car_rental_db_activity6.dump
+
+### [A6] page 21 | Group 6 - Backup Details | image #12
+® (base) Anajoy@Joanns—MacBook-Air group6 % ls -LhT car_rental_db_activity6.dump
+Shasum -a 256 car_rental_db_activity6.dump
+—rw-r--r--@ 1 Anajoy staff 77K Nov’ 6 12:51:00 2026 car_rental_db_activity6.dump
+836cb63a96b4d22a692ebe38a0984d8d3af4b82b3dc1d816a51b9bcea529051c car_rental_db_activity6.dump
+
+### [A6] page 21 | Group 6 - Backup Details | image #13
+@ (base) Anajoy@Joanns—MacBook-Air group6 % pg_restore --list car_rental_db_activity6.dump | grep -E "TABLE |SEQUENCE |CONSTRAIN
+T | INDEX"
+219; 1259 18228 TABLE public audit_log postgres
+4097; @ @ ACL public TABLE audit_log postgres
+220; 1259 18239 SEQUENCE public audit_log_audit_id_seq postgres
+4098; @ @ SEQUENCE OWNED BY public audit_log_audit_id_seq postgres
+4099; @ @ ACL public SEQUENCE audit_log_audit_id_seq postgres
+221; 1259 18240 TABLE public cancellation postgres
+4100; @ @ ACL public TABLE cancellation postgres
+222; 1259 18254 SEQUENCE public cancellation_cancellation_id_seq postgres
+4101; @ @ SEQUENCE OWNED BY public cancellation_cancellation_id_seq postgres
+4102; @ @ ACL public SEQUENCE cancellation_cancellation_id_seq postgres
+223; 1259 18255 TABLE public customer postgres
+4103; @ @ ACL public TABLE customer postgres
+224; 1259 18270 SEQUENCE public customer_customer_id_seq postgres
+4109; @ @ SEQUENCE OWNED BY public customer_customer_id_seq postgres
+4110; @ @ ACL public SEQUENCE customer_customer_id_seq postgres
+225; 1259 18271 TABLE public damage_fee postgres
+4111; @ @ ACL public TABLE damage_fee postgres
+226; 1259 18284 SEQUENCE public damage_fee_damage_fee_id_seq postgres
+4112; @ @ SEQUENCE OWNED BY public damage_fee_damage_fee_id_seq postgres
+4113; @ @ ACL public SEQUENCE damage_fee_damage_fee_id_seq postgres
+227; 1259 18285 TABLE public damage_incident postgres
+4114; @ @ ACL public TABLE damage_incident postgres
+228; 1259 18297 SEQUENCE public damage_incident_damage_id_seq postgres
+4115; @ @ SEQUENCE OWNED BY public damage_incident_damage_id_seq postgres
+4116; @ @ ACL public SEQUENCE damage_incident_damage_id_seq postgres
+229; 1259 18298 TABLE public driver_license postgres
+4117; ®@ @ ACL public TABLE driver_license postgres
+230; 1259 18314 SEQUENCE public driver_license_license_id_seq postgres
+4118; @ @ SEQUENCE OWNED BY public driver_license_license_id_seq postgres
+4119; @ @ ACL public SEQUENCE driver_license_license_id_seq postgres
+252; 1259 18656 TABLE public inspection_item postgres
+4120; @ @ ACL public TABLE inspection_item postgres
+251; 1259 18655 SEQUENCE public inspection_item_item_id_seq postgres
+4121; @ @ SEQUENCE OWNED BY public inspection_item_item_id_seq postgres
+4122; @ @ ACL public SEQUENCE inspection_item_item_id_seq postgres
+231; 1259 18315 TABLE public inspection_photo postgres
+4123; @ @ ACL public TABLE inspection_photo postgres
+232; 1259 18326 SEQUENCE public inspection_photo_photo_id_seq postgres
+4124; @ @ SEQUENCE OWNED BY public inspection_photo_photo_id_seq postgres
+4125; @ @ ACL public SEQUENCE inspection_photo_photo_id_seq postgres
+233; 1259 18327 TABLE public payment postgres
+4126; ® @ ACL public TABLE payment postgres
+234; 1259 18340 SEQUENCE public payment_payment_id_seq postgres
+4127; ® @ SEQUENCE OWNED BY public payment_payment_id_seq postgres
+
+### [A6] page 22 | Group 7 - Backup Details | image #14
+@ (base) Anajoy@Joanns—MacBook-Air group7 % pg_dump —-U ams_backup —-h localhost -p 5432 -Fc -d grp@7_applicantdb -f grp@7_applicantdb_activity6.dump
+Password:
+
+### [A6] page 22 | Group 7 - Backup Details | image #16
+® (base) Anajoy@Joanns—MacBook-Air group7 % ls -LhT grp@7_applicantdb_activity6.dump
+—-rw-r--r--@ 1 Anajoy staff 34K Nov 6 02:48:14 2026 grp@7_applicantdb_activity6.dump
+
+### [A6] page 22 | Group 7 - Backup Details | image #17
+@ (base) Anajoy@Joanns—MacBook-Air group7 % shasum -a 256 grp@7_applicantdb_activity6.dump
+ad64c4a2afel6f f6eebe0c4d43d72629694b5c9alcda861012df ceb46b9a7d12 grp@7_applicantdb_activity6.dump
+
+### [A6] page 23 | Group 8 - Backup Details | image #18
+® (base) Anajoy@Joanns—MacBook-Air group7 % pg_restore --list grpQ@7_applicantdb_activity6.dump | grep -E "TABLE |SEQUENCE |CONSTRAINT | INDEX"
+224; 1259 17558 TABLE public applicant postgres
+3942; @ @ ACL public TABLE applicant postgres
+223; 1259 17557 SEQUENCE public applicant_applicant_id_seq postgres
+3943; @ @ SEQUENCE OWNED BY public applicant_applicant_id_seq postgres
+3944; @ @ ACL public SEQUENCE applicant_applicant_id_seq postgres
+233; 1259 17660 TABLE public applicant_requirement postgres
+3945; @ @ ACL public TABLE applicant_requirement postgres
+228; 1259 17593 TABLE public application postgres
+3946; @ @ ACL public TABLE application postgres
+227; 1259 17592 SEQUENCE public application_application_id_seq postgres
+3947; @ @ SEQUENCE OWNED BY public application_application_id_seq postgres
+3948; @ @ ACL public SEQUENCE application_application_id_seq postgres
+226; 1259 17579 TABLE public application_status postgres
+3949; @ @ ACL public TABLE application_status postgres
+225; 1259 17578 SEQUENCE public application_status_status_id_seq postgres
+3950; @ @ SEQUENCE OWNED BY public application_status_status_id_seq postgres
+220; 1259 17520 TABLE public department postgres
+3951; @ @ ACL public TABLE department postgres
+219; 1259 17519 SEQUENCE public department_department_id_seq postgres
+3952; @ @ SEQUENCE OWNED BY public department_department_id_seq postgres
+3953; @ @ ACL public SEQUENCE department_department_id_seq postgres
+230; 1259 17623 TABLE public interview postgres
+3954; @ @ ACL public TABLE interview postgres
+229; 1259 17622 SEQUENCE public interview_interview_id_seq postgres
+3955; @ @ SEQUENCE OWNED BY public interview_interview_id_seq postgres
+3956; @ @ ACL public SEQUENCE interview_interview_id_seq postgres
+222; 1259 17534 TABLE public position postgres
+3957; @ @ ACL public TABLE "position" postgres
+221; 1259 17533 SEQUENCE public position_position_id_seq postgres
+3958; @ @ SEQUENCE OWNED BY public position_position_id_seq postgres
+3959; @ @ ACL public SEQUENCE position_position_id_seq postgres
+232; 1259 17645 TABLE public requirement postgres
+3960; @ @ ACL public TABLE requirement postgres
+231; 1259 17644 SEQUENCE public requirement_requirement_id_seq postgres
+3961; @ @ SEQUENCE OWNED BY public requirement_requirement_id_seq postgres
+3962; @ @ ACL public SEQUENCE requirement_requirement_id_seq postgres
+3924; @ 17558 TABLE DATA public applicant postgres
+3933; @ 17660 TABLE DATA public applicant_requirement postgres
+3928; @ 17593 TABLE DATA public application postgres
+3926; @ 17579 TABLE DATA public application_status postgres
+3920; @ 17520 TABLE DATA public department postgres
+3930; @ 17623 TABLE DATA public interview postgres
+3922; @ 17534 TABLE DATA public position postgres
+3932; @ 17645 TABLE DATA public requirement postgres
+3963; @ @ SEQUENCE SET public applicant_applicant_id_seq postgres
+3964; @ @ SEQUENCE SET public application_application_id_seq postgres
+3965; @ @ SEQUENCE SET public application_status_status_id_ seq postgres
+3966; @ @ SEQUENCE SET public department_department_id_seq postgres
+3967; @ @ SEQUENCE SET public interview_interview_id_seq postgres
+3968; @ @ SEQUENCE SET public position_position_id_seq postgres
+3969; @ @ SEQUENCE SET public requirement_requirement_id_seq postgres
+3740; 2606 17575 CONSTRAINT public applicant applicant_pkey postgres
+3749; 2606 17604 CONSTRAINT public application application_pkey postgres
+3745; 2606 17589 CONSTRAINT public application_status application_status_pkey postgres
+3733; 2606 17530 CONSTRAINT public department department_pkey postgres
+3757; 2606 17638 CONSTRAINT public interview interview_pkey postgres
+3764; 2606 17672 CONSTRAINT public applicant_requirement pk_applicant_requirement postgres
+3738; 2606 17551 CONSTRAINT public position position_pkey postgres
+3759; 2606 17657 CONSTRAINT public requirement requirement_pkey postgres
+3743; 2606 17577 CONSTRAINT public applicant ug_applicant_email postgres
+3753; 2606 17606 CONSTRAINT public application ug_application_applicant_position postgres
+3747; 2606 17591 CONSTRAINT public application_status ug_application_status_name postgres
+3735; 2606 17532 CONSTRAINT public department ug_department_name postgres
+3761; 2606 17659 CONSTRAINT public requirement ug_requirement_name postgres
+3741; 1259 17689 INDEX public idx_applicant_last_name postgres
+3750; 1259 17684 INDEX public idx_application_position postgres
+3751; 1259 17685 INDEX public idx application status postgres
+
+### [A6] page 24 | Group 8 - Backup Details | image #19
+PS C:\Users\sean> pg_dump —-U catering_backup —-h localhost -p 5432 -Fe -d catering_management_db -f "$HOME\db_backups\gro
+up8\catering_management_db_activity6.dump"
+
+Password:
+
+PS C:\Users\sean> |
+
+### [A6] page 24 | Group 8 - Backup Details | image #20
+PS C:\Users\sean> Get-Item "$HOME\db_backups\group8\catering_management_db_activity6.dump" | Select Name,Length,LastWrit
+eTime
+
+Name Length LastWriteTime
+
+catering_management_db_activity6.dump 33068 11/7/2026 5:46:30 AM
+
+### [A6] page 24 | Group 8 - Backup Details | image #21
+PS C:\Users\sean> Get-FileHash -Algorithm SHA256 "$HOME\db_backups\group8\catering_management_db_activity6.dump"
+Algorithm Hash Path
+SHA256 43F38692ECOC65A1BCO8A0E06E56438D98AE871174A833E583645F3913347C3C C:\Users\sean\db_backups\grou...
+
+### [A6] page 24 | Group 8 - Backup Details | image #22
+PS C:\Users\sean> pg_restore --List “$HOME\db_backups\group8\catering_management_db_activity6.dusp" | Select-St:
+5135; @ @ ACL = SCHEMA public pg_database_owner
+
+238; 1259 26133 TABLE public admin postgres
+
+5136; @ @ ACL public TABLE admin postgres
+
+237; 1259 26132 SEQUENCE public admin_admin_id_seq postgres
+
+5137; @ @ ACL public SEQUENCE admin_admin_id_seq postgres
+
+236; 1259 26115 TABLE public cancellation postgres
+
+5138; @ @ ACL public TABLE cancellation postgres
+
+235; 1259 26114 SEQUENCE public cancellation_cancellation_id_seq postgres
+
+5139; @ @ ACL public SEQUENCE cancellation_cancellation_id_seq postgres
+
+226; 1259 25976 TABLE public customer postgres
+
+5146; @ @ ACL public TABLE customer postgres
+
+219; 1259 25969 SEQUENCE public customer_customer_id_seq postgres
+
+5141; @ @ ACL public SEQUENCE customer_customer_id_seq postgres
+
+226; 1259 26611 TABLE public employee postgres
+
+5142; @ @ ACL public TABLE employee postgres
+
+225; 1259 26616 SEQUENCE public employee_employee_id_seq postgres
+
+5143; @ @ ACL public SEQUENCE employce_employee_id_seq postgres
+
+234; 1259 26696 TABLE public event_assignment postgres
+
+5144; @ @ ACL public TABLE event_assignment postgres
+
+228; 1259 26621 TABLE public inventory postgres
+
+5145; @ @ ACL public TABLE inventory postgres
+
+227; 1259 26626 SEQUENCE public inventory_inventory_id_seq postgres
+
+5146; @ @ ACL public SEQUENCE inventory_inventory_id_seq postgres
+
+224; 1259 25998 TABLE public menu_item postgres
+
+5147; @ @ ACL public TABLE menu_item postgres
+
+223; 1259 25997 SEQUENCE public menu_item_menu_item_id_seq postgres
+
+5148; @ @ ACL public SEQUENCE menu_item_menu_item_id_seq postgres
+
+222; 1259 25984 TABLE public package postgres
+
+5149; @ @ ACL public TABLE package postgres
+
+221; 1259 25983 SEQUENCE public package _package_id_seq postgres
+
+5156; @ @ ACL public SEQUENCE package _package_id_seq postgres
+
+232; 1259 26666 TABLE public payment postgres
+
+5151; @ @ ACL public TABLE payment postgres
+
+231; 1259 26659 SEQUENCE public payment_payment_id_seq postgres
+
+5152; @ @ ACL public SEQUENCE payment_payment_id_seq postgres
+
+236; 1259 26634 TABLE public reservation postgres
+
+5153; @ @ ACL public TABLE reservation postgres
+
+233; 1259 26677 TABLE public reservation_menu postgres
+
+5154; @ @ ACL public TABLE reservation_menu postgres
+
+229; 1259 26633 SEQUENCE public reservation_reservation_id_seq postgres
+
+5155; @ @ ACL public SEQUENCE reservation_reservation_id_seq postgres
+
+239; 1259 26154 TABLE public session postgres
+
+5156; @ @ ACL public TABLE session postgres
+
+5126; @ 26133 TABLE DATA public admin postgres
+
+5124; @ 26115 TABLE DATA public cancellation postgres
+
+5168; @ 25976 TABLE DATA public customer postgres
+
+5114; @ 26611 TABLE DATA public employee postgres
+
+5122; @ 26696 TABLE DATA public event_assignment postgres
+
+5116; @ 26621 TABLE DATA public inventory postgres
+
+5112; @ 25998 TABLE DATA public menu_item postgres
+
+5116; @ 25984 TABLE DATA public package postgres
+
+5126; @ 26666 TABLE DATA public payment postgres
+
+5118; @ 26634 TABLE DATA public reservation postgres
+
+5121; @ 26677 TABLE DATA public reservation_menu postgres
+
+5127; @ 26154 TABLE DATA public session postgres
+
+5157; @ @ SEQUENCE SET public admin_admin_id_seq postgres
+
+5158; @ @ SEQUENCE SET public cancellation_cancellation_id_seq postgres
+
+5159; @ @ SEQUENCE SET public customer_customer_id_seq postgres
+
+5166; @ @ SEQUENCE SET public employee_employee_id_seq postgres
+
+5161; @ @ SEQUENCE SET public inventory_inventory_id_seq postgres
+
+5162; @ @ SEQUENCE SET public menu_item_menu_item_id_seq postgres
+
+5163; @ @ SEQUENCE SET public package_package_id_seq postgres
+
+5164; @ @ SEQUENCE SET public payment_payment_id_seq postgres
+
+5165; @ @ SEQUENCE SET public reservation_reservation_id_seq postgres
+
+49U6; 2666 26144 CONSTRAINT public admin admin_pkey postgres
+
+49U8; 2666 26146 CONSTRAINT public admin admin_username_key postgres
+
+YOUN; 2666 26126 CONSTRAINT public cancellation cancellation_pkey postgres
+
+4922; 2666 25982 CONSTRAINT public customer customer_email_key postgres
+
+4924; 2666 25986 CONSTRAINT public customer customer_pkey postgres
+
+4932; 2666 26619 CONSTRAINT public employee employee _pkey postgres
+
+4942; 2666 26163 CONSTRAINT public event_assignment event_assignment_pkey postgres
+4934; 2666 26632 CONSTRAINT public inventory inventory_pkey postgres
+
+4936; 2666 26669 CONSTRAINT public menu_item menu_item_pkey postgres
+
+4926; 2666 25996 CONSTRAINT public package package _package_name_key postgres
+
+4928; 2666 25994 CONSTRAINT public package package pkey postgres
+
+4938; 2666 26671 CONSTRAINT public payment payment_pkey postgres
+
+49U6; 2666 26685 CONSTRAINT public reservation_menu reservation_menu_pkey postgres
+4936; 2666 26648 CONSTRAINT public reservation reservation_pkey postgres
+
+4951; 2666 26163 CONSTRAINT public session session_pkey postgres
+
+4949; 1259 26164 INDEX public IDX_session_expire postgres
+
+4957; 2666 26169 FK CONSTRAINT public event_assignment event_assignment_employee_id fkey postgres
+4958; 2666 26164 FK CONSTRAINT public event_assignment event_assignment_reservation_id_ fkey postgres
+4959; 2666 26127 FK CONSTRAINT public cancellation fk_cancellation_reservation postgres
+4954; 2666 26672 FK CONSTRAINT public payment fk_payment_reservation postgres
+4952; 2666 26649 FK CONSTRAINT public reservation fk_reservation_customer postgres
+4953; 2666 26654 FK CONSTRAINT public reservation fk_reservation_package postgres
+4955; 2666 26691 FK CONSTRAINT public reservation_menu reservation_menu_menu_item_id_fkey postgres
+4956; 2666 26686 FK CONSTRAINT public reservation_menu reservation_menu_reservation_id_ fkey postgres
+
+### [A6] page 25 | Group 9 - Backup Details | image #23
+PS C:\Users\sean> pg_dump -U gym_backup —h localhost -p 5432 -Fe -d grp99_gymdb -f $4
+Password:
+PS C:\Users\sean> |
+
+### [A6] page 25 | Group 9 - Backup Details | image #24
+PS C:\Users\sean> Get-Item $f | Select Name,Length, LastWriteTime
+Name Length LastWriteTime
+grp99_gymdb_activity6.dump 26734 11/6/2026 9:56:32 PM
+
+### [A6] page 26 | Group 10 - Backup Details | image #25
+PS C:\Users\sean> Get-FileHash -Algorithm SHA256 $f
+Algorithm Hash Path
+SHA256 E28F0D8B5677FDFDFF3D08B2A100422ACAA97225A4B7DAFEC15BBB69366AD662 C:\Users\sean\db_backups\grou...
+
+### [A6] page 26 | Group 10 - Backup Details | image #26
+PS C:\Users\sean> pg_restore —list $f | Select-String "TABLE |SEQUENCE |CONSTRAINT|INDEX|ACL"
+5106; @ @ ACL — SCHEMA public pg_database_owner
+
+233; 1259 25053 TABLE public attendance postgres
+
+5107; @ @ ACL public TABLE attendance postgres
+
+232; 1259 25052 SEQUENCE public attendance_attendance_id_seq postgres
+
+5168; © @ SEQUENCE OWNED BY public attendance_attendance_id_seq postgres
+
+5169; @ @ ACL public SEQUENCE attendance_attendance_id_seq postgres
+
+231; 1259 25033 TABLE public class_enrollments postgres
+
+5116; @ @ ACL public TABLE class_enrollments postgres
+
+238; 1259 25012 TABLE public classes postgres
+
+5111; @ @ ACL public TABLE classes postgres
+
+229; 1259 25011 SEQUENCE public classes_class_id_seq postgres
+
+5112; © @ SEQUENCE OWNED BY public classes_class_id_seq postgres
+
+5113; @ @ ACL public SEQUENCE classes_class_id_seq postgres
+
+222; 1259 24932 TABLE public members postgres
+
+5114; @ @ ACL public TABLE members postgres
+
+221; 1259 24931 SEQUENCE public members_member_id_seq postgres
+
+5115; @ @ SEQUENCE OWNED BY public members_member_id_seq postgres
+
+5116; @ @ ACL public SEQUENCE members_member_id_seq postgres
+
+224; 1259 24954 TABLE public membership_plans postgres
+
+5117; @ @ ACL public TABLE membership_plans postgres
+
+223; 1259 24953 SEQUENCE public membership_plans_plan_id_seq postgres
+
+5118; @ @ SEQUENCE OWNED BY public membership_plans_plan_id_seq postgres
+
+5119; @ @ ACL public SEQUENCE membership_plans_plan_id_seq postgres
+
+226; 1259 24967 TABLE public memberships postgres
+
+5126; @ @ ACL public TABLE memberships postgres
+
+225; 1259 24966 SEQUENCE public memberships_membership_id_seq postgres
+
+5121; @ @ SEQUENCE OWNED BY public memberships_membership_id_seq postgres
+
+5122; @ @ ACL public SEQUENCE memberships_membership_id_seq postgres
+
+228; 1259 24993 TABLE public payments postgres
+
+5123; @ @ ACL public TABLE payments postgres
+
+227; 1259 24992 SEQUENCE public payments_payment_id_seq postgres
+
+5124; @ @ SEQUENCE OWNED BY public payments_payment_id_seq postgres
+
+5125; @ @ ACL public SEQUENCE payments_payment_id_seq postgres
+
+226; 1259 24922 TABLE public trainers postgres
+
+5126; © @ ACL public TABLE trainers postgres
+
+219; 1259 24921 SEQUENCE public trainers_trainer_id_seq postgres
+
+5127; © @ SEQUENCE OWNED BY public trainers_trainer_id_seq postgres
+
+5128; @ @ ACL public SEQUENCE trainers_trainer_id_seq postgres
+
+5698; @ 25053 TABLE DATA public attendance postgres
+
+5696; @ 25033 TABLE DATA public class_enrollments postgres
+
+5695; @ 25012 TABLE DATA public classes postgres
+
+5687; © 24932 TABLE DATA public members postgres
+
+5689; @ 24954 TABLE DATA public membership_plans postgres
+
+5691; @ 24967 TABLE DATA public memberships postgres
+
+5693; @ 24993 TABLE DATA public payments postgres
+
+5685; @ 24922 TABLE DATA public trainers postgres
+
+5129; @ @ SEQUENCE SET public attendance_attendance_id_seq postgres
+
+5136; @ @ SEQUENCE SET public classes_class_id_seq postgres
+
+5131; @ @ SEQUENCE SET public members_member_id_seq postgres
+
+5132; @ @ SEQUENCE SET public membership_plans_plan_id_seq postgres
+
+5133; @ © SEQUENCE SET public memberships_membership_id_seq postgres
+
+5134; @ @ SEQUENCE SET public payments_payment_id_seq postgres
+
+5135; @ @ SEQUENCE SET public trainers_trainer_id_seq postgres
+
+4928; 2686 25062 CONSTRAINT public attendance attendance_pkey postgres
+
+4926; 2686 25041 CONSTRAINT public class_enrollments class_enrollments_pkey postgres
+4924; 2686 25027 CONSTRAINT public classes classes_pkey postgres
+
+4911; 2686 25069 CONSTRAINT public members members_contact_number_unique postgres
+4913; 2686 24947 CONSTRAINT public members members_email_key postgres
+
+4915; 2666 24945 CONSTRAINT public members members_pkey postgres
+
+4917; 2686 24965 CONSTRAINT public membership_plans membership_plans_pkey postgres
+4919; 2666 24980 CONSTRAINT public memberships memberships_pkey postgres
+
+4922; 2686 25005 CONSTRAINT public payments payments_pkey postgres
+
+4909; 2666 24938 CONSTRAINT public trainers trainers_pkey postgres
+
+4926; 1259 24991 INDEX public unique_active_membership postgres
+
+4936; 2686 25063 FK CONSTRAINT public attendance attendance_member_id_fkey postgres
+4934; 2606 25047 FK CONSTRAINT public class_enrollments class_enrollments_class_id_fkey postgres
+4935; 2686 25042 FK CONSTRAINT public class_enrollments class_enrollments_member_id_fkey postgres
+4933; 2686 25028 FK CONSTRAINT public classes classes_trainer_id_fkey postgres
+4929; 2666 24948 FK CONSTRAINT public members members_trainer_id_fkey postgres
+4936; 2686 24981 FK CONSTRAINT public memberships memberships_member_id_fkey postgres
+4931; 2686 24986 FK CONSTRAINT public memberships memberships_plan_id_fkey postgres
+4932; 2686 25066 FK CONSTRAINT public payments payments_membership_id_fkey postgres
+
+### [A6] page 27 | Group 10 - Backup Details | image #27
+C:\Users\jenma\unisyno>dir unisync_activity6.dump
+Volume in drive C has no label.
+Volume Serial Number is CCE2-18E2
+Directory of C:\Users\jenma\unisync
+
+### [A6] page 27 | Group 10 - Backup Details | image #28
+Directory of C:\Users\jenma\unisync
+
+11/07/2026 11:20 AM 61,375 unisync_activity6.dump
+1 File(s) 61,375 bytes
+@ Dir(s) 137,287,380,992 bytes free
+
+### [A6] page 27 | Group 10 - Backup Details | image #29
+C:\Users\jenma\unisync>certutil -hashfile unisync_activity6.dump SHA256
+SHA256 hash of unisync_activity6.dump:
+12d266263064baG0a64F46745a0b292353b07ec96de8bbd1F479bc6268a1c201b
+CertUtil: -hashfile command completed successfully.
+
+### [A6] page 28 | Group 11 - Backup Details | image #30
+C:\Users\jenma\unisync>"C:\Program Files\PostgreSQL\18\bin\pg restore.exe” --list unisync_activity6.dump
+3; Archive created at 2026-11-97 11:20:42
+8 dbname: grp1@_unisyncdb
+
+R TOC Entries: 100
+
+Q Compression: gzip
+
+R Dump Version: 1.16-@
+
+2 Format: CUSTOM
+
+R Integer: 4 bytes
+
+Q Offset: 8 bytes
+
+8 Dumped from database version: 18.6
+2 Dumped by pg_dump version: 18.6
+
+3 Selected TOC Entries:
+
+### [A6] page 30 | Group 11 - Backup Details | image #31
+(venv) C:\Users\jenma\ReservelT-Classroom-and-Material-Reservation-System->dir reserveit_activity6.dump
+Volume in drive C has no label.
+
+Volume Serial Number is CCE2-18E2
+
+Directory of C:\Users\jenma\ReservelT-Classroom-and-Material-Reservation-System-
+
+### [A6] page 30 | Group 11 - Backup Details | image #32
+Directory of C:\Users\jenma\ReservelT-Classroom-and-Material-Reservation-System-
+11/06/2026 10:44 PM 49,186 reserveit_activity6.dump
+
+1 File(s) 40,186 bytes
+
+@ Dir(s) 139,182,845,952 bytes free
+
+### [A6] page 30 | Group 11 - Backup Details | image #33
+(venv) C:\Users\jenma\ReservelT -Classroom-and-Material-Reservation-System->certutil -hashfile reserveit_activity6.dump SHA256
+SHA256 hash of reserveit_activity6.dump:
+
+1860dba65627ea2043092c26bcb3edd1e68ecfede914dcaa6F927eFfeb3eb9bfe
+
+CertUtil: -hashfile command completed successfully.
+
+### [A6] page 30 | Group 11 - Backup Details | image #34
+(venv) C:\Users\jenma\ReservelT -Classroom-and-Material-Reservation-System->"C:\Program Files\PostgreSQL\18\bin\pg restore.exe” --list reserveit_activity6.dump
+; Archive created at 2026-11-06 22:44:18
+; dbname: ReservelT
+
+; TOC Entries: 116
+
+: Compression: gzip
+
+: Dump Version: 1.16-@
+
+= Format: CUSTOM
+
+; Integer: 4 bytes
+
+; Offset: 8 bytes
+
+; Dumped from database version: 18.6
+; Dumped by pg_dump version: 18.6
+
+; Selected TOC Entries:
+
+### [A6] page 33 | Group 11 - Backup Details | image #35
+PS C:\WINDOWS\system32> & "C:\Program Files\PostgreSQL\18\bin\createdb.exe" —-U postgres -h Localhost -p 5432 -O event_ow
+ner grp02_event_management_restore_test
+
+Password:
+
+PS C:\WINDOWS\system32> |
+
+### [A6] page 33 | Group 11 - Backup Details | image #36
+PS C:\WINDOWS\system32> & "C:\Program Files\PostgreSQL\18\bin\pg_restore.exe" —-U postgres -h Localhost -p 5432 -d grp02_
+event_management_restore_test "$HOME\db_backups\group2\grp02_event_management_db_activity6.dump"
+
+Password:
+
+PS C:\WINDOWS\system32> |
+
+### [A6] page 33 | Group 11 - Backup Details | image #37
+grp02_event_management_restore_test=# \dt school_event_management_db.*
+List of tables
+Schema Name | Type | Owner
+
+SS ee ee ee ee ee a ee ee eee ee eee a ae ee eee
+school_event_management_db | attendance | table | event_owner
+school_event_management_db | audit_log | table | event_owner
+school_event_management_db | event | table | event_owner
+school_event_management_db | event_assignment | table | event_owner
+school_event_management_db | event_schedule | table | event_owner
+school_event_management_db | flyway_schema_history | table | event_owner
+school_event_management_db | participant | table | event_owner
+school_event_management_db | role | table | event_owner
+school_event_management_db | user_account | table | event_owner
+school_event_management_db | venue | table | event_owner
+(10 rows)
+
+grp02_event_management_restore_test=# |
+
+### [A6] page 33 | Group 11 - Backup Details | image #38
+= role 2
+aS venue 0
+3 participant 0
+4 user_account 2
+Ew event 0
+6 event_schedule 0
+Ea event_assignme... 0
+8 attendance 0
+9 audit_log 0
+
+### [A6] page 35 | Group 11 - Backup Details | image #39
+Se ee eS OS SS SSS OO SS OS SSeS
+PS C:\xampp\htdocs\GRP@3_PROJECTDB> $hbBackupFile = Join-Path $env:USERPROFILE “DBA Backups\HealthBridge\grpe@3 |
+rojectdb activity6 20261107 9@02026.dump"
+
+>>
+
+>> Get-Item $hbBackupFile |
+
+>> Select-Object Name, Length, LastwWriteTime |
+
+>> Format-Table -AutoSize
+
+Name Length LastwriteTime
+grp03_projectdb activity6 20261107 002026.dump 46886 11/7/2026 12:20:35 AM
+
+### [A6] page 35 | Group 11 - Backup Details | image #40
+| database_name a table_name a row_count a
+name text bigint
+1 grp03_projectdb appointments 2
+2 grp03_projectdb billing 0
+3 grp03_projectdb deleted_records 0
+4 grp03_projectdb doctors 3
+5 grp03_projectdb medical_notes 2
+6 grp03_projectdb patient_password_res... 0
+7 grp03_projectdb patients 2
+8 grp03_projectdb prescriptions 2
+9 grp03_projectdb specialties 4
+10 grp03_projectdb staff_password_resets 0
+11 grp03_projectdb staff_users 5
+
+### [A6] page 35 | Group 11 - Backup Details | image #41
+database_name a table_name a row_count a
+
+name text bigint
+1 hb_restore_test appointments 2
+2 hb_restore_test billing 0
+3 hb_restore_test deleted_records 0
+4 hb_restore_test doctors 3
+5 hb_restore_test medical_notes 2
+6 hb_restore_test patient_password_res... 0
+7 hb_restore_test patients 2
+8 hb_restore_test prescriptions 2
+9 hb_restore_test specialties 4
+10 hb_restore_test staff_password_resets 0
+11 hb_restore_test staff_users 5
+
+### [A6] page 35 | Group 11 - Backup Details | image #42
+database_name a appointment_id , patient_id , doctor_name a appointment_date , status ,
+name [PK] integer integer text timestamp without time zone character varying (30)
+
+1 hb_restore_test 1 1 Maria Santos 2026-11-10 09:00:00 Scheduled
+
+2 hb_restore_test 2 2 Juan Reyes 2026-11-10 10:30:00 Scheduled
+
+### [A6] page 37 | Group 11 - Backup Details | image #43
+Restore exit code: 9
+
+### [A6] page 38 | Group 11 - Backup Details | image #44
+database_name a object_type a object_count a
+
+name text bigint
+1 shiori_restore_test Check constraints 57
+2 shiori_restore_test Exclusion constrai... 1
+3 shiori_restore_test Foreign keys 24
+4 shiori_restore_test Functions 3
+5 shiori_restore_test Indexes 49
+6 shiori_restore_test Not-null constraints 111
+7 shiori_restore_test Primary keys 17
+8 shiori_restore_test Sequences 17
+) shiori_restore_test Tables 17
+10 shiori_restore_test Unique constraints 7
+11 shiori_restore_test User-defined trigg... 4
+12 shiori_restore_test Views 3
+
+### [A6] page 38 | Group 11 - Backup Details | image #45
+database_name a object_type a object_count a
+
+name text bigint
+1 grp10_shioricafe... Check constraints 57
+2 grp10_shioricafe... | Exclusion constrai... 1
+3 grp10_shioricafe... Foreign keys 24
+4 grp10_shioricafe... Functions 3
+5 grp10_shioricafe.. Indexes 49
+6 grp10_shioricafe... | Not-null constraints 111
+7 grp10_shioricafe... Primary keys 17
+8 grp10_shioricafe... Sequences 17
+9 grp10_shioricafe... Tables 17
+10 grp10_shioricafe... | Unique constraints i
+11 grp10_shioricafe... | User-defined trigg... 4
+12 grp10_shioricafe... Views 3
+
+### [A6] page 38 | Group 11 - Backup Details | image #46
+database_name a table_name a row_count a
+
+name text bigint
+1 shiori_restore_test category 2
+2 shiori_restore_test customer 0
+3 shiori_restore_test menu_item 8
+4 shiori_restore_test order 0
+5 shiori_restore_test order_discount 0
+) shiori_restore_test order_discount_allocation 0
+7 shiori_restore_test order_item 0
+8 shiori_restore_test payment_attempt 0
+9 shiori_restore_test payment_refund )
+10 shiori_restore_test payment_refund_item_allocaii... 0
+11 shiori_restore_test payment_reversal 0
+12 shiori_restore_test payment_transaction 0
+13 shiori_restore_test provider_event 0
+14 shiori_restore_test reservation 0
+15 shiori_restore_test staff 1
+16 shiori_restore_test store_credit_ledger 0
+17 shiori_restore_test table 9
+
+### [A6] page 38 | Group 11 - Backup Details | image #47
+ee i ee ee ee Ee eee eee
+database_name a table_name a row_count a
+name text bigint
+
+1 grp10_shioricafe.. category Pe
+2 grp10_shioricafe... | customer 0)
+I 3 grp10_shioricafe... menu_item 8
+4 grp10_shioricafe... order 0)
+5 grp10_shioricafe... order_discount 0
+6 grp10_shioricafe... | order_discount_allocation )
+7 grp10_shioricafe... order_item 0
+8 grp10_shioricafe... | payment_attempt 0)
+9 grp10_shioricafe... payment_refund 0)
+10 grp10_shioricafe... | payment_refund_item_allocati... )
+11 grp10_shioricafe... payment_reversal 0)
+12 grp10_shioricafe... | payment_transaction 0)
+13 grp10_shioricafe... provider_event 0
+14 grp10_shioricafe... reservation 0)
+15 grp10_shioricafe... staff 1
+16 grp10_shioricafe... | store_credit_ledger )
+17 grp10_shioricafe.. table 9
+
+### [A6] page 38 | Group 11 - Backup Details | image #48
+database_name a login_account a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a group_role a is_member a can_connect a
+name name boolean boolean boolean boolean name boolean boolean
+
+1 shiori_restore_test shioricafe_app_login true false false false app_runtime_grp true true
+
+2 shiori_restore_test shioricafe_migration_lo... true false false false app_migration_g... true true
+
+3 shiori_restore_test shioricafe_readonly_login true false false false app_readonly_grp true true
+
+### [A6] page 39 | Group 6 - Restoration Details | image #49
+Ee See eee ae ae ~
+database_name a account_used a menu_item_id a item_name a category_name a current_price a
+name name bigint text text numeric (10,2)
+1 shiori_restore_test shioricafe_app_lo... 1 YuzuHoneyT... Drinks 135.00
+2 shiori_restore_test shioricafe_app_lo... 2  Genmaicha Drinks 130.00
+3 shiori_restore_test shioricafe_app_lo... 3 Matcha Drinks 160.00
+4 shiori_restore_test shioricafe_app_lo... 4 Spanish Latte Drinks 140.00
+5 shiori_restore_test shioricafe_app_lo... 5  Hojicha Latte Drinks 150.00
+6 shiori_restore_test shioricafe_app_lo... 6 = Onigiri Food 95.00
+7 shiori_restore_test shioricafe_app_lo... 7 Dorayaki Food 110.00
+8 shiori_restore_test shioricafe_app_lo... 8 Castella Cake Food 120.00
+
+### [A6] page 39 | Group 6 - Restoration Details | image #50
+ERROR: permission denied for table staff
+SQL state: 42501
+
+### [A6] page 41 | Group 6 - Restoration Details | image #51
+v >car_rental_restore_test
+> [63] Casts
+> & Catalogs
+> (C Event Triggers
+> ‘® Extensions
+> & Foreign Data Wrappers
+> © Languages
+> © Publications
+> &Y Schemas
+> ~~) Subscriptions
+
+### [A6] page 42 | Group 6 - Restoration Details | image #52
+db table_name count
+
+name pl text pl bigint pl
+1 car_rental_restore_t... customer 2
+2 car_rental_restore_t... Staff 4
+3 car_rental_restore_t... vehicle 8
+4 car_rental_restore_t... vehicle_categ... 4
+5 car_rental_restore_t... rental_rate 4
+6 car_rental_restore_t... driver_license 1
+7 car_rental_restore_t... audit_log 1
+8 car_rental_restore_t... rental 0
+9 car_rental_restore_t... payment 0
+
+### [A6] page 42 | Group 6 - Restoration Details | image #53
+ot @ bigint 6
+1 Foreign Key 24
+2 Check 24
+3 Unique 9
+4 Primary Key 17
+5 Not Null 96
+6 Indexes 38
+7 Sequences 17
+
+### [A6] page 42 | Group 6 - Restoration Details | image #54
+current_user a current_database a customer_id . first_name , lastname .
+name name [PK] integer 7 character varying (100) 7 character varying (100) /
+1 car_rental_rep... car_rental_restore_t... 1 Juan Dela Cruz
+72 car_rental_rep... car_rental_restore_t... 2 Maria Santos
+
+### [A6] page 42 | Group 6 - Restoration Details | image #55
+vehicle_id a plate_number a make a model a category_name a
+integer character varying (30) character varying (100) character varying (100) character varying (100)
+
+1 1 DEF-2345 Toyota Fortuner SUV
+
+2 2 ABC-1234 Toyota Vios Sedan
+
+Ss 3 GHI-3456 Toyota HiAce Van
+
+4 4  DEF-2346 Mitsubishi Montero SUV
+
+5 5 JKL-4568 Ford Ranger Pickup
+
+6 6 JKL-4567 Toyota Hilux Pickup
+
+7 7 ~~ GHI-3457 Nissan Urvan Van
+
+8 8 ABC-1235 Honda City Sedan
+
+### [A6] page 45 | Group 6 - Restoration Details | image #56
+v => grp07_restore_test
+> (6) Casts
+> & Catalogs
+> (C Event Triggers
+> ‘® Extensions
+>S Foreign Data Wrappers
+> © Languages
+> © Publications
+v & Schemas (1)
+v © public
+> Aggregates
+> 1 Collations
+> Domains
+> FTS Configurations
+> fi FTS Dictionaries
+> Aa FTS Parsers
+> FTS Templates
+> [Ff Foreign Tables
+> {2} Functions
+> |! Materialized Views
+> "ah, Operators
+> {(} Procedures
+> 1.3 Sequences
+v | Tables (8)
+> © applicant
+> ES applicant_requirement
+> & application
+> © application_status
+> & department
+> & interview
+> & position
+> 3 requirement
+> {& Trigger Functions
+> Types
+> l=] Views
+
+### [A6] page 45 | Group 6 - Restoration Details | image #57
+name rn ene
+1 grp07_restore_test department 6
+72 grp07_restore_test position 8
+3 grp07_restore_test applicant 11
+4 grp07_restore_test application_status 5
+5 grp07_restore_test application 13
+6 grp07_restore_test interview 9
+7 grp07_restore_test requirement 6
+8 grp07_restore_test applicant_requirem.... 21
+
+### [A6] page 45 | Group 6 - Restoration Details | image #58
+ot & faint 8
+1 Foreign Key 7
+2 Check 13
+3 Unique 5
+4 Primary Key 8
+5 [null] 30
+6 Indexes 20
+7 Sequences 7
+
+### [A6] page 45 | Group 6 - Restoration Details | image #59
+current_user a current_database a applicants a
+name name bigint
+1 ams_viewer grp07_restore_test 11
+
+### [A6] page 46 | Group 8 - Restoration Details | image #60
+application_id a first_name a last_name a position_title a application_date a
+integer character varying (50) character varying (50) character varying (100) date
+
+1 2 Juan Dela Cruz Recruitment Officer 2026-09-04
+
+2 12 Angela Reyes Accountant 2026-10-08
+
+Ss 7 Jasmine Torres Marketing Associate 2026-09-16
+
+### [A6] page 48 | Group 8 - Restoration Details | image #61
+~ & catering_restore_test
+> Casts
+> ¥ Catalogs
+> MB Event Triggers
+> ® Extensions
+> = Foreign Data Wrappers
+> @@® Languages
+> @ Publications
+> % Schemas
+> 2 Subscriptions
+
+### [A6] page 48 | Group 8 - Restoration Details | image #62
+table_name a row_count a
+
+name integer
+1 admin 1
+2 cancellation 0
+3 customer 4
+4 employee 3
+5 event_assignm... 3
+6 inventory 5
+7 menu_item 5
+8 package 3
+9 payment 2
+10 reservation 3
+11 reservation_me... 3
+12 session 0
+
+### [A6] page 49 | Group 9 - Restoration Details | image #63
+object-tyPe count 4
+
+text bigint
+1 Foreign Key 8
+2 Check 8
+3 Unique 3
+4 Primary Key 12
+5 Not Null 50
+6 Indexes 16
+7 Sequences 9
+
+### [A6] page 49 | Group 9 - Restoration Details | image #64
+grantee privilege_type
+a _ 8
+name character varying
+1 catering_back.. SELECT
+
+### [A6] page 49 | Group 9 - Restoration Details | image #65
+reservation_id a firstname a lastname a package_name a event_date a status a
+integer character varying (50) character varying (50) character varying (100) date character varying (30)
+
+1 3 Ana Cruz Premium 2027-01-09 Cancelled
+
+2 2 Paolo Reyes Celebration 2026-12-18 Pending
+
+3 1. Maria Santos something 2026-12-12 Confirmed
+
+### [A6] page 52 | Group 9 - Restoration Details | image #66
+v & grp99_restore_test
+> & Casts
+> Y Catalogs
+> @ Event Triggers
+> @ Extensions
+> @ Foreign Data Wrappers
+> ™ Languages
+> @ Publications
+> % Schemas
+> “@ Subscriptions
+
+### [A6] page 53 | Group 10 - Restoration Details | image #67
+name a text a a a
+1 grp99_restore_t... trainers 4
+2 grp99_restore_t... | members 6
+3 grp99_restore_t... | membership_pl... 4
+4 grp99_restore_t.... memberships 6
+5 grp99_restore_t... payments 5
+6 grp99_restore_t... classes 3
+7 grp99_restore_t..  class_enrollme... 0
+8 grp99_restore_t... attendance 5
+
+### [A6] page 53 | Group 10 - Restoration Details | image #68
+objecttype count 5
+
+text bigint
+1 Foreign Key 8
+2 Check 6
+3 Unique 2
+4 Primary Key 8
+5 Not Null 39
+6 Indexes 11
+7 Sequences 7
+
+### [A6] page 53 | Group 10 - Restoration Details | image #69
+member_id a firstname a last_name a plan_name a start_date a end_date a status a
+integer character varying (100) character varying (100) character varying (100) date date character varying (20)
+
+1 1 Daniel Garcia Monthly 2026-11-01 2026-12-01 Active
+
+2 2 | Michael Torres Quarterly 2026-10-15 2027-01-15 | Active
+
+3 3 Sarah Mendoza Annual 2026-09-01 2027-09-01 Active
+
+4 4 Kevin Flores Monthly 2026-11-01 2026-12-01 Active
+
+### [A6] page 55 | Group 10 - Restoration Details | image #70
+~ BB unisync_restore_test
+> & Casts
+> 8 Catalogs
+> G& Event Triggers
+> %@ Extensions
+> | Foreign Data Wrappers
+> & Languages
+> @ Publications
+> % Schemas
+> “@ Subscriptions
+
+### [A6] page 55 | Group 10 - Restoration Details | image #71
+db_name a table_name a count a
+
+name name bigint
+1 grp10_unisync.. account 130
+2 grp10_unisync... event 50
+3 grp10_unisync... event_sched.. 119
+4 grp10_unisync.. membership 239
+5 grp10_unisync... notification 0
+6 grp10_unisync... organization 30
+7 grp10_unisync... registration 945
+8 grp10_unisync.. venue 51
+
+### [A6] page 56 | Group 11 - Restoration Details | image #72
+object_type a count a
+
+text bigint
+1 Foreign Key 11
+2 Check 57
+3 Unique 4
+4 Primary Key 8
+bs) Not Null 43
+6 Indexes 21
+7 Sequences 8
+
+### [A6] page 56 | Group 11 - Restoration Details | image #73
+memberid firstname q ‘astname @ Planname gq S*atdate , enddate , status a
+integer character varying (150) character varying (150) character varying (200) date date character varying (30)
+
+1 1 Alyssa Santiago Loyola Robotics Guild Bot Brawl: Sumo Edition 2026-09-18 2026-10-18 active
+
+2 2 | Mae Marquez Loyola Robotics Guild Bot Brawl: Sumo Edition 2026-10-11 2026-11-10 active
+
+3 3. Tristan Castillo Loyola Robotics Guild Bot Brawl: Sumo Edition 2026-09-28 2026-10-28 active
+
+4 4 | Louise Tolentino Loyola Robotics Guild Bot Brawl: Sumo Edition 2026-09-27 2026-10-27 active
+
+### [A6] page 57 | Group 11 - Restoration Details | image #74
+~  reserveit_restore_test
+> & Casts
+> 8 Catalogs
+> Gi Event Triggers
+> %@ Extensions
+> | Foreign Data Wrappers
+> & Languages
+> @ Publications
+> % Schemas
+> “@ Subscriptions
+
+### [A6] page 58 | Group 11 - Restoration Details | image #75
+db_name a table_name a count a
+
+name name bigint
+1 ReservelT app_user A
+#2 ReservelT department 6
+3 ReservelT material 6
+4 ReservelT penalty 3
+5 ReservelT reservation 9
+6 ReservelT reservation_mater... 8
+7 ReservelT room 9
+8 ReservelT staff 3
+
+### [A6] page 58 | Group 11 - Restoration Details | image #76
+object_type a count a
+
+text bigint
+1 Foreign Key 7
+2 Check 64
+3 Unique A)
+4 Primary Key 8
+bs) Not Null 44
+6 Indexes 19
+7 Sequences 7
+
+### [A6] page 58 | Group 11 - Restoration Details | image #77
+memberid , firstname q ‘astname q Plenname q Statdate , enddate , status a
+bigint character varying (50) character varying (50) character varying (100) date date character varying (20)
+
+1 2 Dante Lopez Projector 2026-11-08 2026-12-08 PENDING
+
+2 1 Carla Dizon Projector 2026-11-07 2026-12-07 APPROVED
+
+3 1 Carla Dizon Extension Cord 2026-11-07 2026-12-07 APPROVED
+
+4 3 Ella Cruz Sound System 2026-11-03 2026-12-03 COMPLETED
+
+### [A6] page 62 | Group 11 - Restoration Details | image #78
+Captions on this page: Figure 1. Simulation of accidental deletion in hb_restore_test. || Figure 2. Successful restoration of the HealthBridge database backup.
+database_used a remaining_records a
+name bigint
+1 hb_restore_test 0
+
+### [A6] page 63 | Group 11 - Restoration Details | image #79
+Captions on this page: Figure 3. Verification of 12 restored database tables. || Figure 4. Verification of the recovered disposable test record in hb_recovery_test.
+EE SS Ee eee a ss
+database_used a test_id , description ,
+name [PK] integer text
+
+1 hb_recovery_test 1 HealthBridge disposable recovery t...
+
+### [A6] page 63 | Group 11 - Restoration Details | image #80
+ee eS eS ee ee SS SSS SS = ee ee
+
+pg restore: executing SEQUENCE SET doctors doctor_id seq
+
+pg restore: executing SEQUENCE SET medical notes _note_id seq
+
+pg restore: executing SEQUENCE SET patient_password resets reset_id seq
+
+pg restore: executing SEQUENCE SET patients patient_id seg
+
+pg restore: executing SEQUENCE SET prescriptions prescription id seq
+
+pg restore: executing SEQUENCE SET specialties specialty id seq
+
+pg restore: executing SEQUENCE SET staff_password resets _reset_id seq
+
+pg restore: executing SEQUENCE SET staff_users_user_id seg
+
+pg restore: creating CONSTRAINT “public.activity6 recovery test activity6 recovery test_pkey”
+pg restore: creating CONSTRAINT “public.appointments appointments pkey“
+
+pg restore: creating CONSTRAINT “public.billing billing appointment_id key”
+
+pg restore: creating CONSTRAINT “public.billing billing pkey“
+
+pg restore: creating CONSTRAINT “public.deleted records deleted records pkey”
+
+pg restore: creating CONSTRAINT “public.doctors doctors email key“
+
+pg restore: creating CONSTRAINT “public.doctors doctors pkey“
+
+pg restore: creating CONSTRAINT “public.medical_ notes medical notes pkey"
+
+pg restore: creating CONSTRAINT “public.medical_ notes one_note per visit"
+
+pg restore: creating CONSTRAINT “public.patient_password resets patient_password_resets pkey”
+pg restore: creating CONSTRAINT “public.patients patients pkey"
+
+pg restore: creating CONSTRAINT “public.prescriptions prescriptions pkey”
+
+pg restore: creating CONSTRAINT “public.specialties specialties pkey"
+
+pg restore: creating CONSTRAINT “public.specialties specialties specialty_name_ key“
+
+pg restore: creating CONSTRAINT “public.staff_password resets staff_password resets_ pkey"
+pg restore: creating CONSTRAINT “public.staff_users staff_users_ pkey"
+
+pg restore: creating INDEX “public.appointments doctor slot"
+
+pg restore: creating INDEX “public.patient_password resets _idx"
+
+pg restore: creating INDEX “public.patients email unique”
+
+pg restore: creating INDEX “public.staff_password resets_user_idx"
+
+pg restore: creating INDEX “public.staff_users_doctor_unique"
+
+pg restore: creating INDEX “public.staff_users_email unique”
+
+pg restore: creating INDEX “public.staff_users_phone_unique”
+
+pg restore: creating FK CONSTRAINT “public.appointments appointments _doctor_id fkey"
+
+pg restore: creating FK CONSTRAINT “public.appointments appointments patient_id fkey”
+
+pg restore: creating FK CONSTRAINT “public.billing billing appointment_id fkey"
+
+pg restore: creating FK CONSTRAINT “public.doctors doctors specialty id fkey”
+
+pg restore: creating FK CONSTRAINT “public.medical_ notes medical notes _appointment_id fkey"
+pg restore: creating FK CONSTRAINT “public.patient_password resets patient_password_resets patien
+pg restore: creating FK CONSTRAINT “public.prescriptions prescriptions _appointment_id fkey"
+pg restore: creating FK CONSTRAINT “public.staff_password_resets staff_password resets_user_id fk
+pg restore: creating FK CONSTRAINT “public.staff_users staff_users doctor_id fkey”
+
+Restore exit code: @
+
+PS C:\xampp\htdocs\GRP@3_PROJECTDB> ff
+
+### [A6] page 63 | Group 11 - Restoration Details | image #81
+en ee ee ee ee ee
+restored_tables a
+bigint
+1 12
+
+### [A6] page 65 | Group 6 - Recovery Details                                          Information | image #82
+database_name a test_id . description .
+name [PK] integer / text /
+1 shiori_restore_te... 1  SHIORIcafe disposable recovery t...
+
+### [A6] page 65 | Group 6 - Recovery Details                                          Information | image #83
+Pre-incident backup exit code: @
+
+### [A6] page 65 | Group 6 - Recovery Details                                          Information | image #84
+database_name a remaining_test_records a
+name bigint
+1 shiori_restore_te... 0
+
+### [A6] page 65 | Group 6 - Recovery Details                                          Information | image #85
+Recovery restore exit code: @
+
+### [A6] page 65 | Group 6 - Recovery Details                                          Information | image #86
+database_name a test_id . description .
+name [PK] integer / text /
+1 shiori_recovery_t... 1  SHIORIcafe disposable recovery t...
+
+### [A6] page 66 | Group 6 - Recovery Details                                          Information | image #87
+current_database a category_id . category_name . description .
+name [PK] integer 7 character varying (100) 7 text 7
+1 car_rental_restore_t... 5 Recovery Test Disposable test record for Activit...
+
+### [A6] page 66 | Group 6 - Recovery Details                                          Information | image #88
+14 IDELETE FROM vehicle_category WHERE category_id = 5;
+Data Output Messages’ Notifications
+
+DELETE 1
+
+Query returned successfully in 44 msec.
+
+### [A6] page 66 | Group 6 - Recovery Details                                          Information | image #89
+current_database a remaining a
+name bigint
+1 car_rental_restore_t... 0
+
+### [A6] page 66 | Group 6 - Recovery Details                                          Information | image #90
+® (base) Anajoy@Joanns—-MacBook-Air group6 % createdb -U postgres -h localhost -p 5432 car_rental_recovery_test
+Password:
+® (base) Anajoy@Joanns—MacBook-Air group6 % pg_restore -U postgres -h localhost -p 5432 -d car_rental_recovery_test car_rental_r
+estore_test_presim.dump
+Password:
+(base) Anajoy@Joanns-MacBook-Air group6 % §j
+
+### [A6] page 66 | Group 6 - Recovery Details                                          Information | image #91
+current_database a category_id . category_name . description .
+name [PK] integer 7 character varying (100) 7 text 7
+1 car_rental_recovery_t... 5 Recovery Test Disposable test record for Activit...
+
+### [A6] page 67 | Group 7 - Recovery Details                                        Information | image #92
+current_database a applicant_id . firstname , last_name . email .
+name [PK] integer 7 character varying (50) 7 character varying (50) 7 character varying (100) 4
+1 grp07_restore_test 13. Recovery Test recovery.test@example.c...
+
+### [A6] page 67 | Group 7 - Recovery Details                                        Information | image #93
+16 DELETE FROM applicant WHERE applicant_id = 13;
+Data Output Messages’ Notifications
+
+DELETE 1
+
+Query returned successfully in 41 msec.
+
+### [A6] page 68 | Group 8 - Recovery Details                                      Information | image #94
+current_database a remaining a
+name bigint
+1 grp07_restore_test 0
+
+### [A6] page 68 | Group 8 - Recovery Details                                      Information | image #95
+@ (base) Anajoy@Joanns—MacBook-Air group7 % pg_dump -U postgres —-h localhost -p 5432 -Fc -d grp@7_restore_test -f grp@7_restore_te
+st_presim.dump
+Password:
+
+@ (base) Anajoy@Joanns—MacBook-Air group7 % pg_restore -a -t applicant -f - grp07_restore_test_presim.dump | grep recovery.test
+14 Recovery Test recovery. test@examp le. com 09300000099 \N \N 2026-11-06 03:53:42.89673
+
+### [A6] page 68 | Group 8 - Recovery Details                                      Information | image #96
+current_database a applicant_id . firstname , lastname . email .
+name [PK] integer 7 character varying (50) 7 character varying (50) 7 character varying (100) 4
+1 grp07_recovery_t... 14 Recovery Test recovery.test@example.c...
+
+### [A6] page 69 | Group 8 - Recovery Details                                      Information | image #97
+package_id , package_name , description , price_per_guest ;
+[PK] integer character varying (100) text numeric (10,2)
+1 4 Recovery Test Package Disposable test rec... 1.00
+
+### [A6] page 69 | Group 8 - Recovery Details                                      Information | image #98
+PS C:\Users\sean> pg_dump -U postgres -h localhost -p 5432 -Fc -d catering_restore_test -f "$HOME\db_backups\group8\catering_restore_test_presim.dump"
+Password:
+
+### [A6] page 69 | Group 8 - Recovery Details                                      Information | image #99
+PS C:\Users\sean> pg_restore -a -t package -f - "$HOME\db_backups\group8\catering_restore_test_presim.dump" | Select-String Recovery
+4 Recovery Test Package Disposable test record 1.00
+
+### [A6] page 70 | Group 8 - Recovery Details                                      Information | image #100
+1 sql
+
+2 DELETE FROM package WHERE package_id = 4;
+Data Output Messages Notifications
+
+DELETE 1
+
+Query returned successfully in 42 msec.
+
+### [A6] page 70 | Group 8 - Recovery Details                                      Information | image #101
+count
+bigint a
+1 0
+
+### [A6] page 70 | Group 8 - Recovery Details                                      Information | image #102
+ee ee ee en Ee V Pve2Sy= .-— uu VOLVO wre SOT tty + Se vest Je SSO’
+
+Password:
+
+PS C:\Users\sean> pg_restore -U postgres -h localhost -p 5432 -d catering_recovery_test "$HOME\db_backups\group8\catering_restore_test_presim.dump"
+Password:
+
+mem AL G8__.._t _._... |

@@ -11,7 +11,7 @@ CHUNK_CHARS = 1000
 OVERLAP = 150
 BATCH = 32
 TABULAR = {".csv", ".xlsx", ".xls"}
-TEXT = {".pdf", ".md", ".txt", ".docx"}
+TEXT = {".pdf", ".md", ".txt", ".docx", ".sql"}
 
 
 def read_docx(path: Path) -> str:

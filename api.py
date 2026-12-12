@@ -1,39 +1,24 @@
-# api.py  (replaces the old api.py; serves the Kuromi React UI)
+# api.py  (serves the Kuromi React UI)
+#
+# EXAM BASELINE: /chat runs the course agent (agent.run_agent) unchanged:
+# same SYSTEM prompt, search_docs tool, top-k = 4, MAX_STEPS = 5,
+# NUM_CTX = 8192, temperature 0.2. No distance filter, no strict/loose
+# prompt, no model override. This file only wraps the agent for the browser
+# and reads the sources out of the conversation afterwards.
+import re
 from pathlib import Path
 
-import ollama
 from fastapi import FastAPI, File, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 
-from common import CHAT_MODEL, NUM_CTX, collection, embed
+from agent import SYSTEM, run_agent
+from common import collection
 from ingest import TABULAR, TEXT, chunk, index_chunks, read_file
 from tabular import read_tabular
 
 DOCS = Path("docs")
 DOCS.mkdir(exist_ok=True)
-
-# Cosine distance: lower = closer. Chunks farther than this count as "no match".
-# Calibrate with the "[chat] ... distances=" line printed for every question:
-# real matches should fall below this value, unrelated questions above it.
-# Strict mode says "not found" too often -> raise it. Answers from unrelated text -> lower it.
-MAX_DISTANCE = 0.6
-
-STRICT_PROMPT = (
-    "You answer questions using only the provided context. "
-    "If the context does not contain the answer, reply with exactly: NOT_FOUND. "
-    "Be concise. Do not mention chunk numbers."
-)
-NOT_FOUND_MSG = (
-    "I couldn't find anything about that in your active knowledge files. "
-    "Try rephrasing, or turn on another file."
-)
-LOOSE_PROMPT = (
-    "Use the provided context when it is relevant. If the context is missing or "
-    "does not answer the question, ignore it and answer the question yourself "
-    "from general knowledge, starting with: 'Not from your documents:'. "
-    "Always give a real answer. Be concise."
-)
 
 app = FastAPI()
 app.add_middleware(
@@ -42,6 +27,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+NOT_FOUND_START = ("i don't know", "i do not know", "i don’t know")
+CITE_RE = re.compile(r"\[([^\[\]\n]+?):\s*(\d+)\]")  # [file:chunk]
+HIT_RE = re.compile(r"(?m)^\[([^\[\]\n]+?):(\d+)\] \(distance ([0-9.]+)\)\n")  # search_docs output
 
 
 # ---------- helpers ----------
@@ -59,89 +48,94 @@ def remove_from_index(name: str):
         collection.delete(where={"source": src})
 
 
-def pick_model(requested: str | None) -> str:
-    """Use the requested model only if it is installed in Ollama."""
-    try:
-        installed = {m.model for m in ollama.list().models}
-    except Exception:
-        return CHAT_MODEL
-    return requested if requested in installed else CHAT_MODEL
+def _get(m, key):
+    return m.get(key) if isinstance(m, dict) else getattr(m, key, None)
 
 
-def search(query: str, k: int, sources: list[str]) -> list[dict]:
-    k = max(1, min(k, collection.count()))
-    res = collection.query(
-        query_embeddings=embed([query]),
-        n_results=k,
-        where={"source": {"$in": sources}},
-    )
-    return [
-        {"text": doc, "source": meta["source"], "chunk": meta["chunk"], "distance": dist}
-        for doc, meta, dist in zip(
-            res["documents"][0], res["metadatas"][0], res["distances"][0]
+def parse_hits(tool_text: str) -> list[dict]:
+    """Split one search_docs result back into its chunks."""
+    heads = list(HIT_RE.finditer(tool_text))
+    hits = []
+    for i, h in enumerate(heads):
+        end = heads[i + 1].start() if i + 1 < len(heads) else len(tool_text)
+        hits.append(
+            {
+                "file": h.group(1),
+                "chunk": int(h.group(2)),
+                "distance": float(h.group(3)),
+                "text": tool_text[h.end():end].strip(),
+            }
         )
-    ]
+    return hits
 
 
-def nomatch(text: str, searches: list[dict]) -> dict:
-    return {"kind": "nomatch", "text": text, "sources": [], "searches": searches}
+def snippet(text: str) -> str:
+    return text if len(text) <= 220 else text[:220] + "…"
+
+
+def summarize(history: list, answer: str) -> tuple[list[dict], list[dict]]:
+    """Return (sources the answer cited, searches the agent ran)."""
+    retrieved: dict[tuple[str, int], dict] = {}
+    searches = []
+    for m in history:
+        if _get(m, "role") == "assistant":
+            for call in _get(m, "tool_calls") or []:
+                args = dict(call.function.arguments or {})
+                searches.append({"query": args.get("query", ""), "k": args.get("k", 4)})
+        elif _get(m, "role") == "tool":
+            for h in parse_hits(_get(m, "content") or ""):
+                retrieved[(h["file"], h["chunk"])] = h
+
+    sources, seen = [], set()
+    for file, chunk_no in CITE_RE.findall(answer):
+        key = (file, int(chunk_no))
+        if key in seen:
+            continue
+        seen.add(key)
+        hit = retrieved.get(key)
+        sources.append(
+            {
+                "file": f"{file}:{chunk_no}",
+                "snippet": snippet(hit["text"]) if hit else "(cited, but NOT among the retrieved chunks)",
+            }
+        )
+
+    if not sources and retrieved:
+        # llama3.1:8b often skips the [file:chunk] format. Show what the agent actually
+        # retrieved instead, clearly labelled so it is not mistaken for a citation.
+        for (file, chunk_no), hit in list(retrieved.items())[:8]:
+            sources.append(
+                {
+                    "file": f"{file}:{chunk_no}",
+                    "snippet": "(retrieved, not cited) " + snippet(hit["text"]),
+                }
+            )
+    return sources, searches
 
 
 # ---------- chat ----------
 class ChatIn(BaseModel):
     question: str
-    model: str | None = None
-    top_k: int = 4
-    strict: bool = True
-    files: list[str] = []  # names of the ACTIVE knowledge files
+    session_id: str | None = None  # accepted for compatibility; every question is answered fresh
 
 
 @app.post("/chat")
 def chat(body: ChatIn):
-    fmap = files_map()
-    sources = sorted({s for name in body.files for s in fmap.get(name, [])})
-    if not sources:
-        return nomatch(
-            "There's no active knowledge file yet. Upload one with the + button "
-            "(or switch one on) so I can answer from it.",
-            [],
-        )
+    if collection.count() == 0:
+        return {
+            "kind": "nomatch",
+            "text": "The index is empty. Put files in docs/ and run python ingest.py (or upload one with +).",
+            "sources": [],
+            "searches": [],
+        }
 
-    hits = search(body.question, body.top_k, sources)
-    searches = [{"query": body.question, "hits": len(hits)}]
-    relevant = [h for h in hits if h["distance"] <= MAX_DISTANCE]
-    print(f"[chat] {body.question!r} distances={[round(h['distance'], 2) for h in hits]}")
+    history = [{"role": "system", "content": SYSTEM}, {"role": "user", "content": body.question}]
+    answer = (run_agent(history) or "").strip()
+    sources, searches = summarize(history, answer)
+    print(f"[chat] {body.question!r} searches={searches} cited={[s['file'] for s in sources]}")
 
-    if body.strict and not relevant:
-        return nomatch(NOT_FOUND_MSG, searches)
-
-    context = "\n\n".join(f"[{h['source']}]\n{h['text']}" for h in relevant) or "(none)"
-    resp = ollama.chat(
-        model=pick_model(body.model),
-        messages=[
-            {"role": "system", "content": STRICT_PROMPT if body.strict else LOOSE_PROMPT},
-            {"role": "user", "content": f"Context:\n{context}\n\nQuestion: {body.question}"},
-        ],
-        options={"num_ctx": NUM_CTX, "temperature": 0.2},
-    )
-    text = resp.message.content.strip()
-    if body.strict and (
-        "NOT_FOUND" in text
-        or text.lower().startswith(("i don't know", "i do not know", "i don’t know"))
-    ):
-        return nomatch(NOT_FOUND_MSG, searches)  # no source chips on a refusal
-    return {
-        "kind": "answer",
-        "text": text,
-        "sources": [
-            {
-                "file": h["source"],
-                "snippet": h["text"] if len(h["text"]) <= 220 else h["text"][:220] + "…",
-            }
-            for h in relevant
-        ],
-        "searches": searches,
-    }
+    kind = "nomatch" if answer.lower().startswith(NOT_FOUND_START) else "answer"
+    return {"kind": kind, "text": answer, "sources": sources if kind == "answer" else [], "searches": searches}
 
 
 # ---------- knowledge files ----------

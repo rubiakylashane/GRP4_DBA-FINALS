@@ -5,14 +5,8 @@
 
 export const API = import.meta.env.VITE_API_URL || "http://localhost:8000";
 
-// Must match model tags you have pulled in Ollama (run `ollama list`).
-export const MODELS = [{ id: "llama3.1:8b", label: "Llama 3.1 (8B)" }];
-
-export const DEFAULT_SETTINGS = { model: MODELS[0].id, topK: 4, strict: true };
-
-const GREETING = /^(hi+|hello+|hey+|yo|thanks?|thank you|salamat|kumusta|good (morning|afternoon|evening))\b/i;
-// Short greetings / thanks are answered directly, with NO search.
-export const isSmallTalk = (q) => q.trim().split(/\s+/).length <= 4 && GREETING.test(q.trim());
+// Exam baseline is fixed on the server (llama3.1:8b, top-k 4, agent prompt unchanged).
+// The UI sends only the question, exactly as typed.
 
 async function failure(res) {
   const body = await res.json().catch(() => null);
@@ -23,26 +17,11 @@ async function failure(res) {
  * Returns { kind: "answer" | "nomatch", text, sources: [{file, snippet}], searches }
  * Throws on request failure (App shows the error state with Retry).
  */
-export async function askKuromi({ question, files, settings }) {
-  if (isSmallTalk(question)) {
-    return {
-      kind: "answer",
-      text: "Hi! I'm Kuromi. Ask me anything about your docs.",
-      sources: [],
-      searches: [],
-    };
-  }
-  const model = MODELS.some((m) => m.id === settings.model) ? settings.model : MODELS[0].id;
+export async function askKuromi({ question }) {
   const res = await fetch(`${API}/chat`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({
-      question,
-      model,
-      top_k: settings.topK,
-      strict: settings.strict,
-      files: files.filter((f) => f.active).map((f) => f.name),
-    }),
+    body: JSON.stringify({ question }),
   });
   if (!res.ok) throw await failure(res);
   return res.json();

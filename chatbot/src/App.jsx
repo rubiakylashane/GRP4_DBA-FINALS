@@ -6,7 +6,7 @@ import KnowledgeBar from "./components/KnowledgeBar.jsx";
 import SettingsPanel from "./components/SettingsPanel.jsx";
 import Decorations from "./components/Decorations.jsx";
 import useLocalStorage from "./lib/useLocalStorage.js";
-import { askKuromi, DEFAULT_SETTINGS, deleteFile, listFiles, uploadFile } from "./lib/api.js";
+import { askKuromi, deleteFile, listFiles, uploadFile } from "./lib/api.js";
 import { isSupported } from "./lib/readFile.js";
 import skull from "./assets/KUROMI_SKULL.png";
 import settingsIcon from "./assets/SETTINGS_ICON.svg";
@@ -24,7 +24,6 @@ export default function App() {
   const [chats, setChats] = useLocalStorage("kuromi.chats", initialChats);
   const [activeId, setActiveId] = useLocalStorage("kuromi.active", 1);
   const [files, setFiles] = useLocalStorage("kuromi.files", []);
-  const [settings, setSettings] = useLocalStorage("kuromi.settings", DEFAULT_SETTINGS);
 
   const [sidebarOpen, setSidebarOpen] = useState(true);
   const [settingsOpen, setSettingsOpen] = useLocalStorage("kuromi.settingsOpen", true);
@@ -88,7 +87,7 @@ export default function App() {
   const ask = async (chatId, question) => {
     setTypingId(chatId);
     try {
-      const res = await askKuromi({ question, files, settings });
+      const res = await askKuromi({ question });
       addMsg(chatId, { role: "bot", ...res });
     } catch {
       addMsg(chatId, {
@@ -125,7 +124,7 @@ export default function App() {
   const upload = async (list) => {
     for (const f of list) {
       if (!isSupported(f.name)) {
-        notify(`${f.name}: only .pdf, .docx, .txt, .md, .csv and .xlsx files are supported.`);
+        notify(`${f.name}: only .pdf, .docx, .txt, .md, .csv, .xlsx and .sql files are supported.`);
         continue;
       }
       try {
@@ -142,7 +141,6 @@ export default function App() {
       }
     }
   };
-  const toggleFile = (id) => setFiles((fs) => fs.map((f) => (f.id === id ? { ...f, active: !f.active } : f)));
   const removeFile = async (id) => {
     const f = files.find((x) => x.id === id);
     setFiles((fs) => fs.filter((x) => x.id !== id));
@@ -197,7 +195,7 @@ export default function App() {
         <Decorations />
 
         <div className="relative z-20 mx-auto w-full max-w-3xl shrink-0 px-4 pb-10 pt-3">
-          <KnowledgeBar files={files} onToggle={toggleFile} onRemove={removeFile} />
+          <KnowledgeBar files={files} onRemove={removeFile} />
           <Composer onSend={send} onUpload={upload} disabled={typingId !== null} />
         </div>
 
@@ -209,8 +207,6 @@ export default function App() {
       </main>
 
       <SettingsPanel
-        settings={settings}
-        onChange={setSettings}
         open={settingsOpen}
         onClose={() => setSettingsOpen(false)}
       />

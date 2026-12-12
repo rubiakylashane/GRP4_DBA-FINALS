@@ -1,0 +1,950 @@
+EX_A5_G03 - EXECUTION EVIDENCE TRANSCRIBED FROM SCREENSHOTS
+Activity 5 - Database Maintenance and Monitoring (health, logs, VACUUM/ANALYZE, EXPLAIN)
+Group: G03 (PAWPAW). Source: A5_G03_Report.pdf (screenshots as originally submitted).
+
+HOW THIS FILE WAS MADE: each block below is OCR text read from a screenshot embedded in the submitted PDF.
+It is a transcription, not a re-run. Original screenshots remain in the PDF at the page shown.
+OCR can misread characters (digits, underscores, '...' truncations from pgAdmin). Verify any number
+against the original screenshot before relying on it. Nothing here was re-executed or edited.
+==============================================================================
+
+### [A5] page 5 | (project not identified) | image #0
+Captions on this page: Figure 1. Database size and connection information. || Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+database_name a database_size a
+name text
+1 dropboxed_db 8854 kB
+
+### [A5] page 5 | (project not identified) | image #1
+a 21492 postgres dropboxed_... _idle SELECT rel.oid, rel.relname AS name, (SELECT count(
+2 18692 postgres dropboxed_.. active § SELECT
+
+### [A5] page 6 | Group 2 - Database Information | image #2
+rolname a rolsuper a rolcreaterole a rolcreatedb a rolcanlogin a
+name boolean boolean boolean boolean
+1 pg_database_owner false false false false
+2 pg_read_all_data false false false false
+3 pg_write_all_data false false false false
+4 pg_monitor false false false false
+5 pg_read_all_settings false false false false
+6 pg_read_all_stats false false false false
+i pg_stat_scan_tables false false false false
+8 pg_read_server_files false false false false
+9 pg_write_server_files false false false false
+10 pg_execute_server_program false false false false
+11 pg_signal_backend false false false false
+12 pg_checkpoint false false false false
+13 pg_maintain false false false false
+14 pg_use_reserved_connectio... false false false false
+15 pg_create_subscription false false false false
+16 pg_signal_autovacuum_wor... false false false false
+17 postgres true true true true
+18 app_runtime_grp false false false false
+AO Servant eaitiill merieattcrattiiedl levatiteeal Wate iilltiean ueeteeatt rel | fem | rel | ee
+
+### [A5] page 7 | Group 4 -  | image #3
+Captions on this page: Figure 1. Database size and connection information. || Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+database_name a postgresql_version a database_size a total_connections a
+name text text bigint
+1 grp02_event_management_... PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 6... 9102 kB 14
+
+### [A5] page 7 | Group 4 -  | image #4
+pid a usename a application_name a client_addr a state a query_start _ a state_change ; a current_query
+integer name text inet text timestamp with time zone timestamp with time zone text
+7 19108 postgres pgAdmin 4 - CONN:7061618 il active 2026-11-06 09:38:14.203898+... 2026-11-06 09:38:14.203919+... SELECT
+2 16232 event_app PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:38:13.807515+... 2026-11-06 09:38:13.807577+...
+3 10804 event_app § PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:38:04.931036+... 2026-11-06 09:38:04.931103+...
+4 5708  event_app PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:37:57.213697+... 2026-11-06 09:37:57.213766+-...
+5 17512 event_app § PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:37:41.554393+... 2026-11-06 09:37:41.554457+...
+6 18352  event_app PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:37:23.374369+... 2026-11-06 09:37:23.374436t-...
+7 7496 event_app PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:37:10.748247+... 2026-11-06 09:37:10.748421+...
+8 8992 event_app PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:36:45.548745+... 2026-11-06 09:36:45.54881 6+...
+9 10612 event_app § PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:36:33.625673+... 2026-11-06 09:36:33.625774+...
+10 17016 event_app = PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:36:30.086452+... 2026-11-06 09:36:30.08658+08
+11 10868 event_app PostgreSQL JDBC Driver 127.0.0.1 idle 2026-11-06 09:36:29.198889+... 2026-11-06 09:36:29.19907+08
+12 5472 event_app — pgAdmin 4 - CONN:1877917 a idle 2026-11-06 09:04:20.973265+... 2026-11-06 09:04:20.979796+... | CREATE TABLE school_event_management_dt
+13 23340 event_app pgAdmin4-DB:grp02_event_management.. 1 idle 2026-11-06 08:49:44.576284+... 2026-11-06 08:49:44.58796+08 SELECT
+14 12452 postgres pgAdmin 4 - DB:grp02_event_management.. 1 idle 2026-11-06 07:23:24.088742+... 2026-11-06 07:23:24.113693+.. SELECT rel.oid, rel.relname AS name,
+
+### [A5] page 7 | Group 4 -  | image #5
+role_name a is_superuser a inherit_privileges a can_create_roles a can_create_database a can_login a
+name boolean boolean boolean boolean boolean
+
+1 event_app false true false false true
+
+2 event_owner false true false false true
+
+### [A5] page 9 | Group 5 - Database Information | image #6
+Captions on this page: Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+database_name a database_size a application_tables a total_connections a
+name text bigint bigint
+1 grp03_projectdb 8870 kB 11 2
+
+### [A5] page 9 | Group 5 - Database Information | image #7
+pid a account_used a application_name a client_addr a state a wait_event_type a wait_event a active_query_duration a query_text
+integer name text inet text text text interval text
+1 11088 postgres pgAdmin 4 - DB:grp03_project...  ::1 idle Client ClientRead [null] /*pga4dash*/
+2 20656 postgres pgAdmin 4 - CONN:5883984 1 active — [null] [null] 00:00:00.000713 SELECT
+
+### [A5] page 9 | Group 5 - Database Information | image #8
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a rolinherit a
+name boolean boolean boolean boolean boolean
+
+1 hb_admin false false false false true
+
+2 hb_app true false false false true
+
+3 hb_staff false false false false true
+
+### [A5] page 10 | Group 5 - Database Information | image #9
+Captions on this page: Figure 1. Database size and connection information. || Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+| database_name a database_size a application_tables a total_connections a
+| name text bigint bigint
+
+1 grp10_shioricafe.. 9862kB 17 4
+)
+
+### [A5] page 10 | Group 5 - Database Information | image #10
+—————E_— Ee Eee 7 — _
+pid a account_used a application_name a client_addr a state a wait_event_type a wait_event a active_query_duration a query_text
+integer name text inet text text text interval text
+1 7804 postgres pgAdmin 4 - CONN:9323251 =1 idle Client ClientRead [null] SELECT oid, pg_catalog.format_type(oid, NULL) AS typname FROM
+2 15524 postgres pgAdmin 4 - CONN:8555668 = active [null] [null] 00:00:00.000935 SELECT
+3 16048 postgres pgAdmin 4 - DB:grp10_shioricafe...  ::1 idle Client ClientRead [null] /*pga4dash*/
+4 21580 postgres pgAdmin 4 - CONN:9365402 21 idle Client ClientRead [null] SELECT oid, pg_catalog.format_type(oid, NULL) AS typname FROM
+
+### [A5] page 11 | Group 6 - Database Information | image #11
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean boolean
+
+1 app_migration_grp false false false false
+
+2 app_readonly_grp false false false false
+
+3 app_runtime_grp false false false false
+
+4 shioricafe_app_login true false false false
+
+5 shioricafe_migration_lo... true false false false
+
+6 shioricafe_readonly_login true false false false
+
+### [A5] page 12 | Group 6 - Database Information | image #12
+Captions on this page: Figure 1. Database size and connection information. || Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+database_name a postgresql_version a database_size a number_of_tables a connections a
+name text text bigint integer
+1 car_rental_db 18.6 9086 kB 17 3
+
+### [A5] page 12 | Group 6 - Database Information | image #13
+mesa @ name @ tog B toe @ innate a
+1 5115 postgres pgAdmin 4 - CONN:136183 active 00:00:00 SELECT pid, usename, application_name, state,
+2 4981 postgres pgAdmin 4 - DB:car_rental_... idle 00:00:00.9171... /*pga4dash*/
+Ss 4987 postgres pgAdmin 4 - CONN:552748 idle 00:58:04.1897...
+
+### [A5] page 12 | Group 6 - Database Information | image #14
+rolname a rolcanlogin a rolsuper a member_of a
+name boolean boolean text
+1 app_admin_grp false false app_runtime_grp
+2 app_readonly_grp false false [null]
+3 app_runtime true false app_runtime_grp
+4 app_runtime_grp false false [null]
+5 car_rental_dba true false app_admin_grp
+6 car_rental_report true false app_readonly_g...
+
+### [A5] page 13 | Group 7 - Database Information | image #15
+Captions on this page: Figure 1. Database size and connection information.
+database_name a postgresql_version a database_size a number_of_tables a connections a
+name text text bigint integer
+1 grp07_applicantdb 18.6 8670 kB 8 10
+
+### [A5] page 14 | Group 8 - Database Information | image #16
+Captions on this page: Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+mteger @ name @ tet B ten & interval 8 tot a
+1 9333 postgres pgAdmin 4 - CONN:9466008 active 00:00:00
+2 7810 postgres pgAdmin 4 - CONN:694884 idle 00:27:59.871904 SELECT oid, pg_catalog.format_type(oid, NULL) AS t
+Ss 7834 postgres pgAdmin 4 - CONN:8237507 idle 00:27:40.030201 SELECT oid, pg_catalog.format_type(oid, NULL) AS t
+4 7822 postgres pgAdmin 4 - CONN:9251829 idle 00:27:48.776866 SELECT oid, pg_catalog.format_type(oid, NULL) AS t
+5 7846 postgres pgAdmin 4 - CONN:2111661 idle 00:27:31.68562 SELECT oid, pg_catalog.format_type(oid, NULL) AS t
+6 7786 postgres pgAdmin 4 - CONN:8807092 idle 00:28:31.147571 SELECT oid, pg_catalog.format_type(oid, NULL) AS t
+7 4697 postgres pgAdmin 4 - CONN:5665446 idle 00:59:22.069913
+8 8165 postgres pgAdmin 4 - CONN:4718377 idle 00:21:07.544646 SELECT oid, pg_catalog.format_type(oid, NULL) AS t
+9 8285 postgres pgAdmin 4 - CONN:1711197 idle 00:20:09.191109 SELECT oid, pg_catalog.format_type(oid, NULL) AS t
+10 4693 postgres pgAdmin 4 - DB:grp07_applicant... idle 00:00:04.160537 /*pga4dash*/
+
+### [A5] page 14 | Group 8 - Database Information | image #17
+rolname a rolcanlogin a rolsuper a member_of a
+name boolean boolean text
+
+1 ams_app true false ams_runtime_grp
+
+2 ams_encoder true false ams_entry_grp
+
+3 ams_entry_grp false false [null]
+
+4 ams_readonly_g... false false [null]
+
+5 ams_runtime_grp __ false false [null]
+
+6 ams_viewer true false ams_readonly_g...
+
+### [A5] page 15 | Group 8 - Database Information | image #18
+Captions on this page: Figure 1. Database size and connection information. || Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+database_name a postgresql_version a database_size a application_tables a total_connections é
+name text text bigint bigint
+1 catering_management_.. PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 6... 8662 kB 11 2
+
+### [A5] page 15 | Group 8 - Database Information | image #19
+pid a account_used a application. name a client_addr a state a active_query_duration a query_text a
+integer name text inet text interval text
+1 41800 postgres pgAdmin 4 - DB:catering_management_... 2:1 idle 00:00:00.0036 /*pga4dash*/ SELECT ‘session_stats’ AS chart_name, pg_catalog.row_to_json(t) AS chart_data FROM (SELECT (SELECT count(*) FROM pg_catalog.pg_stat_activity WHERE datna...
+2 27604 postgres pgAdmin 4 - CONN:2089891 il active 00:00:00.000003 SELECT pid, usenameASaccount_used, pplicationname, cclient_addr, state, state_change - query_start AS active_query_duration, | query AS query_text FROM p...
+
+### [A5] page 16 | Group 9 - Database Information | image #20
+role_name a cantogin -, is_superuser 4 can.create.detabese can_create_soles inherit_privileges
+name boolean boolean boolean boolean boolean
+
+1 app_admin_grp false false false false true
+
+2 app_readonly_g... false false false false true
+
+3 app_runtime_grp _ false false false false true
+
+4 catering_app true false false false true
+
+5 postgres true true true true true
+
+### [A5] page 17 | Group 9 - Database Information | image #21
+Captions on this page: Figure 1. Database size and connection information. || Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+database_name a postgresql_version a database_size a number_of_tables a connections a
+name text text bigint bigint
+1 grp99_gymdb PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228, 6... 8526 kB 8 2
+
+### [A5] page 17 | Group 9 - Database Information | image #22
+pid usename application_name state duration query
+
+integer a name a text a text a interval a text a
+1 37512 postgres pgAdmin 4 - CONN:2431733 active 00:00:00 SELECT pid, usename, application_name, state,
+2 38396 postgres pgAdmin 4-DB:grp99_gym... _ idle 00:00:04.5403... /*pga4dash*/
+
+### [A5] page 17 | Group 9 - Database Information | image #23
+rolname a rolcanlogin a rolsuper a rolcreatedb a rolcreaterole a
+name boolean boolean boolean boolean
+
+1 event_app true false false false
+
+2 event_own... true false false false
+
+3 postgres true true true true
+
+### [A5] page 18 | Group 10 - Database Information | image #24
+Captions on this page: Figure 1. Database size and connection information.
+O_o — a a
+database_name a postgresql_version a database_size a number_of_tables a
+name text text bigint
+1 grp10_unisyncdb PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228,6.. 9278kB 8
+
+### [A5] page 19 | Group 11 - Database Information | image #25
+Captions on this page: Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+pid username datname state query
+
+integer a name a name a text a text a
+1 26580 postgres grp10_unisync... idle SELECT rel.oid, rel.reiname ASname, (SELECT count(*) FROM pg_catalog.pg_trigger WHERE tgrelid=rel.oid AND tgisinternal = FALSE) AS triggercount, (SELECT count(*) FROM pg_catalog.pg_trig...
+2 1512 postgres grp10_unisync.. | active SELECT pid, usename AS username, datname, state, query
+
+### [A5] page 19 | Group 11 - Database Information | image #26
+=——VOFs sea
+rolname a rolsuper a rolcreaterole a rolcreatedb a rolcanlogin a
+name boolean boolean boolean boolean
+
+1 postgres true true true true
+
+2 unisync_app false false false true
+
+3 unisync_audit.. false false false true
+
+4 unisync_dba false false false true
+
+### [A5] page 20 | Group 11 - Database Information | image #27
+Captions on this page: Figure 1. Database size and connection information. || Figure 2. Current database sessions and activity. || Figure 3. Existing database roles and login accounts.
+1 SELECT current_database() AS database_name,
+2 version() AS postgresql_version,
+3 pg_size_pretty(pg_database_size(current_database())) AS database_size,
+4 (SELECT count(*) FROM information_schema.tables WHERE table_schema = 'public') AS number_of_tables;
+Data Output Messages Notifications
++=eFoFns s Oya
+database_name a postgresql_version a database_size a number_of_tables a
+name text text bigint
+1 ReservelT PostgreSQL 18.6 on x86_64-windows, compiled by msvc-19.44.35228,6.. 9062kB 8
+
+### [A5] page 20 | Group 11 - Database Information | image #28
+pid usename datname state query
+
+integer a name a name a text a text a
+1 21436 postgres ReservelT idle SELECT roles.oid as id, roles.rolname as name, roles.rolsuper as is_superuser, CASE WHEN roles.rolsuper THEN true ELSE roles.rolcreaterole END ...
+2 28872 postgres ReservellT | active © SELECT pid, usename, datname, state, query
+
+### [A5] page 20 | Group 11 - Database Information | image #29
+rolname a rolsuper a rolcreaterole a rolcreatedb a rolcanlogin a
+name boolean boolean boolean boolean
+
+1 postgres true true true true
+
+2 reserveit_owner false false false true
+
+3 reserveit_app false false false true
+
+4 reserveit_repor.. false false false true
+
+5 reserveit_dba false false false true
+
+### [A5] page 25 | Group 5 - Log        Evidence / Observation         Possible           Impact | image #30
+Captions on this page: Figure 4. PostgreSQL log review.
+= log_destination stderr
+
+aS log_directory log
+
+Aa log_filename postgresql-%Y-%m-%d_%H%M%S.l...
+4 log_min_error_statem... error
+
+ES logging_collector on
+
+### [A5] page 26 | Group 5 - Log            Evidence / Observation            Possible          Imp | image #31
+Captions on this page: Figure 1. HealthBridge authentication and database-creation errors recorded in the PostgreSQL log.
+text bigint
+1 FATAL: password authentication failed for user "hb_a... 6
+2 ERROR: database "grp03_projectdb" already exists 1
+
+### [A5] page 29 | Group 5 - Log            Evidence / Observation            Possible          Imp | image #32
+Captions on this page: Figure 4. PostgreSQL log review.
+message a occurrences a
+
+text bigint
+1 ERROR: duplicate key value violates unique constraint "table_pkey" 2
+2 WARNING: there is no transaction in progress 2
+3 ERROR: conflicting key value violates exclusion constraint “ex_reservation_no_overla... 1
+4 ERROR: current transaction is aborted, commands ignored until end of transaction b... 1
+5 ERROR: permission denied for table reservation 1
+6 ERROR: permission denied for table staff 1
+7 ERROR: permission denied to create database 1
+8 ERROR: syntax error at or near ")" at character 285 1
+9 ERROR: syntax error at or near "ROLLBAK" at character 1 1
+10 ERROR: unterminated dollar-quoted string at or near "$$ 1
+11 WARNING: there is already a transaction in progress 1
+
+### [A5] page 30 | Group 7 - Possible                       Recommended | image #33
+message a occurrences a
+
+text bigint
+1 ERROR: permission denied for table vehicle 3
+2 FATAL: password authentication failed for user "postgres" 3
+3 ERROR: permission denied to create database 2
+4 ERROR: there is no unique constraint matching given keys for referenced table 's... 1
+5 ERROR: no schema has been selected to create in at character 28 1
+6 WARNING: there is no transaction in progress 1
+7 ERROR: syntax error at or near "a" at character 106 1
+8 ERROR: syntax error at or near "a" at character 64 1
+
+### [A5] page 31 | Group 7 - Possible                       Recommended | image #34
+Captions on this page: Figure 4. PostgreSQL log review.
+message a occurrences a
+
+text bigint
+1 ERROR: column ‘results" does not exist at character 487 13
+2 ERROR: current transaction is aborted, commands ignored until end of transaction b... 9
+3 WARNING: there is no transaction in progress 2
+4 ERROR: permission denied for table applicant 2
+5 ERROR: permission denied to create database 2
+6 ERROR: relation ‘interview’ does not exist 2
+7 FATAL: database "grp07_applicantdb" does not exist 2
+8 FATAL: terminating connection due to administrator command 2
+9 ERROR: CREATE DATABASE cannot run inside a transaction block 2
+10 ERROR: column result" does not exist at character 648 1
+11 ERROR: column ‘result" does not exist at character 5852 1
+12 ERROR: database "grp07_applicantdb” already exists 1
+13 ERROR: relation ‘interview’ does not exist at character 13 1
+14 ERROR: syntax error at or near "create_roles" at character 1 1
+15 ERROR: syntax error at or near "db" at character 1 1
+
+### [A5] page 34 | Group 9 - Possible                     Recommended | image #35
+message a |e
+
+text bigint
+1 FATAL: password authentication failed for user "postgres" 84
+2 ERROR: update or delete on table "membership_plans" violates foreign key constraint "memberships_plan_id_fkey* on table "members... 8
+3 ERROR: update or delete on table "customer" violates foreign key constraint "fk_reservation_customer" on table "reservation" 4
+4 ERROR: numeric field overflow 4
+5 ERROR: update or delete on table "trainers" violates foreign key constraint “members_trainer_id_fkey" on table “members" 4
+6 ERROR: column “message” does not exist at character 14 2
+7 ERROR: column “position® of relation "employee" does not exist at character 54 2
+8 ERROR: CREATE DATABASE cannot run inside a transaction block 2
+9 ERROR: permission denied for table members 2
+10 ERROR: relation "public.menu_items" does not exist at character 65 2
+11 ERROR: syntax error at or near "\" at character 1678 2
+12 FATAL: password authentication failed for user "gym_backup" 2
+13 ERROR: relation "public.menu_items" does not exist at character 41 1
+14 ERROR: VACUUM cannot run inside a transaction block 1
+15 ERROR: relation "trainers" does not exist at character 36 1
+16 ERROR: relation "trainers" does not exist at character 74 1
+17 ERROR: role “app_runtime_grp" does not exist 1
+18 ERROR: role “gym_backup" already exists 1
+19 ERROR: syntax error at end of input at character 140 1
+yAt) ERROR: syntax error at or near “"Account_Name*” at character 22 1
+21 ERROR: syntax error at or near "S$" at character 1 1
+22 ERROR: column “position" of relation "employee" does not exist at character 46 1
+23 ERROR: syntax error at or near "ET" at character 1 1
+24 ERROR: syntax error at or near "if" at character 1678 1
+25 ERROR: new row for relation "classes" violates check constraint "classes_check" 1
+26 ERROR: duplicate key value violates unique constraint “unique_active_membership" 1
+27 ERROR: permission denied for table customer 1
+28 ERROR: could not open file "log/FILENAME" for reading: No such file or directory 1
+29 ERROR: permission denied to create database 1
+30 ERROR: relation "customer" already exists 1
+
+### [A5] page 37 | Group 10 - Possible                       Recommended | image #36
+Captions on this page: Figure 9. PostgreSQL log review.
+message a occurrences a
+
+text bigint
+1 FATAL: password authentication failed for user "postgres" 68
+2 ERROR: update or delete on table "membership_plans" violates foreign key constraint "memberships_plan_id_fkey" on table "members... 8
+3 ERROR: update or delete on table "trainers" violates foreign key constraint “members_trainer_id_fkey" on table "members" 4
+4 ERROR: numeric field overflow 3
+5 ERROR: permission denied for table members 1
+6 ERROR: duplicate key value violates unique constraint “unique_active_membership" 1
+7 ERROR: new row for relation "classes" violates check constraint "classes_check" 1
+8 ERROR: could not open file "log/FILENAME" for reading: No such file or directory 1
+
+### [A5] page 37 | Group 10 - Possible                       Recommended | image #37
+message a occurrences a
+
+text bigint
+1 permission denied for table organization 5
+2 permission denied for table account 4
+3 permission denied for schema public at character 14 3
+4 permission denied to create role 3
+5 permission denied for table membership 2
+6 permission denied to create database 72
+7 duplicate key value violates unique constraint “account_email_.. 1
+8 CREATE DATABASE cannot run inside a transaction block 1
+9 VACUUM cannot run inside a transaction block 1
+10 conflicting key value violates exclusion constraint 1
+
+### [A5] page 41 | Group 1 - Maintenance Operations | image #38
+message PY | Matted A
+
+text bigint
+1 permission denied for table room SS)
+2 permission denied for table app_user 4
+3 WHERE line LIKE "%FATAL%' OR line LIKE '"%ERROR%' 3
+4 permission denied for schema public at character 14 3
+5 permission denied to create role 3
+6 regexp_replace(message, ““(FATAL|ERROR|WARNING|NOTICE|INFO):\s*, *) AS message, 3
+7 permission denied for table staff 2
+8 permission denied to create database 2
+9 column “*name" does not exist at character 206 2
+10 permission denied for table penalty 2
+11 permission denied for table reservation 2
+12 must be owner of table penalty iz
+13 permission denied for table department 2
+14 permission denied for table reservation_material 1
+15 column *room_number" 1
+16 update or delete 1
+17 conflicting key value violates exclusion constraint “no_overlapping_approved_reservations” 1
+18 could not open file “log/postgresql-%Y-%m-%d_%H%M%S.log* for reading: No such file or direc... 1
+19 duplicate key value violates unique constraint “app_user_email_key" 1
+20 CREATE DATABASE cannot run inside a transaction block 1
+21 duplicate key value violates unique constraint "penalty_reservation_id_key" 1
+22 duplicate key value violates unique constraint "room_building_room_name_key" 1
+23 must be owner of table room 1
+24 new row for relation "room" violates check constraint *room_room_type_check* 1
+25 VACUUM cannot run inside a transaction block 1
+26 column *room_number" does not exist at character 37 1
+
+### [A5] page 49 | Group 2 - Query Analysis | image #39
+Captions on this page: Figure 6. EXPLAIN execution plan.
+complaint_id a category_name a barangay a status a submitted_at a
+integer character varying (100) character varying (100) character varying (20) timestamp without time zone
+
+1 42 Rusty / Contaminated Wa... San Antonio Pending 2026-11-03 08:59:18.442
+
+2 22 Rusty / Contaminated Wa... Pacita 1 Pending 2026-11-05 02:45:50.285
+
+3 44 Foul Odor Landayan Pending 2026-11-02 14:20:18.75
+
+### [A5] page 49 | Group 2 - Query Analysis | image #40
+= Hash Join (cost=14.13..28.71 rows=3 width=457)
+
+as Hash Cond: (cc.category_id = c.category_id)
+
+3 -> Seq Scan on complaint_categories cc (cost=0.00..12.80 rows=280 ...
+(4 > Hash (cost=14.09..14.09 rows=3 width=243)
+
+Ew -> Hash Join (cost=2.76..14.09 rows=3 width=243)
+
+6 Hash Cond: (I.location_id = c.location_id)
+
+Ea -> Seq Scan on locations | (cost=0.00..10.80 rows=80 width=22...
+8 -> Hash (cost=2.73..2.73 rows=3 width=29)
+
+9 -> Seq Scan on complaints c (cost=0.00..2.73 rows=3 width...
+10 Filter: ((status)::text = ‘Pending'::text)
+
+### [A5] page 50 | Group 4 - Query Analysis | image #41
+Captions on this page: Figure 5. Selected SQL query. || Figure 6. EXPLAIN execution plan.
+7 Seq Scan on event (cost=0.00..12.20 rows=220 width=340) (actual time=0.038..0.039 rows=0.00 loops=1)
+as Planning:
+
+Em Buffers: shared hit=120
+
+4 Planning Time: 22.977 ms
+
+ES Execution Time: 0.089 ms
+
+### [A5] page 50 | Group 4 - Query Analysis | image #42
+= Seq Scan on user_account (cost=0.00..10.60 rows=60 width=1154) (actual time=0.046..0.046 rows=2.00 loops=1)
+aS Buffers: shared hit=1
+
+Aa Planning:
+
+4 Buffers: shared hit=77
+
+Ew Planning Time: 12.520 ms
+
+6 Execution Time: 0.080 ms
+
+### [A5] page 51 | Group 4 - Query Analysis | image #43
+Captions on this page: Figure 1. HealthBridge appointment records with assigned doctors. || Figure 2. Execution plan showing sequential scans and a hash join, with an execution time of 0.105 ms.
+appointment_id . patientid . doctor.name a appointment_date . Status .
+[PK] integer 7 integer 7 text timestamp without time zone 7 character varying (30) 7
+1 1 1 Maria Santos 2026-11-10 09:00:00 Scheduled
+2 2 2 Juan Reyes 2026-11-10 10:30:00 Scheduled
+
+### [A5] page 52 | Group 5 - Query Analysis | image #44
+QUERY PLAN a
+text
+
+1 Hash Join (cost=1.04..2.12 rows=2 width=58) (actual time=0.031..0.034 rows=2.00 loops=1)
+
+2 Hash Cond: (d.doctor_id = a.doctor_id)
+
+3 Buffers: shared hit=2
+
+4 -> Seq Scan on doctors d (cost=0.00..1.03 rows=3 width=15) (actual time=0.013..0.013 rows=3.00 loops=1)
+
+5 Buffers: shared hit=1
+
+6 -> Hash (cost=1.02..1.02 rows=2 width=30) (actual time=0.012..0.012 rows=2.00 loops=1)
+
+7 Buckets: 1024 Batches: 1 Memory Usage: 9kB
+
+8 Buffers: shared hit=1
+
+9 -> Seq Scan on appointments a (cost=0.00..1.02 rows=2 width=30) (actual time=0.006..0.007 rows=2.00 loo...
+
+10 Buffers: shared hit=1
+
+11 Planning:
+
+12 Buffers: shared hit=4
+
+13 Planning Time: 0.190 ms
+
+14 Execution Time: 0.105 ms
+
+### [A5] page 53 | Group 5 - Query Analysis | image #45
+Captions on this page: Figure 1. Available menu items and their categories in SHIORI Café. || Figure 2. Execution plan for retrieving available SHIORI Café menu items.
+menu_item_id a item_name a category_name a current_price a stock_status a
+bigint text text numeric (10,2) text
+
+1 1 YuzuHoneyT... Drinks 135.00 In Stock
+
+2 2  Genmaicha Drinks 130.00 In Stock
+
+3 3 Matcha Drinks 160.00 In Stock
+
+4 4 Spanish Latte Drinks 140.00 In Stock
+
+5 5  Hojicha Latte Drinks 150.00 In Stock
+
+6 6 Onigiri Food 95.00 In Stock
+
+7 7 Dorayaki Food 110.00 In Stock
+
+8 8 Castella Cake Food 120.00 In Stock
+
+### [A5] page 54 | Group 6 - Query Analysis | image #46
+QUERY PLAN a
+text
+
+1 Hash Join (cost=1.04..2.21 rows=8 width=39) (actual time=0.018..0.021 rows=8.00 loops=1)
+
+2 Hash Cond: (m.category_id = c.category_id)
+
+3 Buffers: shared hit=2
+
+4 -> Seq Scan on menu_item m (cost=0.00..1.10 rows=8 width=41) (actual time=0.009..0.010 rows=8.00 loop...
+
+5 Filter: (is_active AND (stock_status = ‘In Stock’::text))
+
+6 Buffers: shared hit=1
+
+7 -> Hash (cost=1.02..1.02 rows=2 width=14) (actual time=0.005..0.005 rows=2.00 loops=1)
+
+8 Buckets: 1024 Batches: 1 Memory Usage: 9kB
+
+) Buffers: shared hit=1
+
+10 -> Seq Scan on category c (cost=0.00..1.02 rows=2 width=14) (actual time=0.002..0.002 rows=2.00 loo...
+
+11 Buffers: shared hit=1
+
+12 Planning:
+
+13 Buffers: shared hit=8
+
+14 Planning Time: 0.178 ms
+
+15 Execution Time: 0.041 ms
+
+### [A5] page 55 | Group 7 - Query Analysis | image #47
+Captions on this page: Figure 5. Selected SQL query. || Figure 6. EXPLAIN execution plan.
+vehicle_id a plate_number a make a model a category_name a
+integer character varying (30) character varying (100) character varying (100) character varying (100)
+
+1 1 DEF-2345 Toyota Fortuner SUV
+
+2 2 ABC-1234 Toyota Vios Sedan
+
+Ss 3 GHI-3456 Toyota HiAce Van
+
+4 4  DEF-2346 Mitsubishi Montero SUV
+
+5 5 JKL-4568 Ford Ranger Pickup
+
+6 6 JKL-4567 Toyota Hilux Pickup
+
+7 7 ~~ GHI-3457 Nissan Urvan Van
+
+8 8 ABC-1235 Honda City Sedan
+
+### [A5] page 55 | Group 7 - Query Analysis | image #48
+QUERY PLAN a
+text
+
+1 Hash Join (cost=1.09..2.23 rows=8 width=31) (actual time=0.081..0.087 rows=8.00 loops=1)
+
+2 Hash Cond: (v.category_id = c.category_id)
+
+Ss Buffers: shared hit=2
+
+4 -> Seq Scan on vehicle v (cost=0.00..1.10 rows=8 width=30) (actual time=0.016..0.018 rows=8.00 loops=1)
+
+5 Filter: ((status)::text = 'Available'::text)
+
+6 Buffers: shared hit=1
+
+7 -> Hash (cost=1.04..1.04 rows=4 width=9) (actual time=0.056..0.057 rows=4.00 loops=1)
+
+8 Buckets: 1024 Batches: 1 Memory Usage: 9kB
+
+9 Buffers: shared hit=1
+
+10 -> Seq Scan on vehicle_category c (cost=0.00..1.04 rows=4 width=9) (actual time=0.004..0.005 rows=4.00 loo...
+
+11 Buffers: shared hit=1
+
+12 Planning:
+
+13 Buffers: shared hit=73
+
+14 Planning Time: 0.877 ms
+
+15 Execution Time: 0.118 ms
+
+### [A5] page 56 | Group 7 - Query Analysis | image #49
+Captions on this page: Figure 5. Selected SQL query. || Figure 6. EXPLAIN execution plan.
+application_id a first_name a last_name a position_title a application_date a
+integer character varying (50) character varying (50) character varying (100) date
+
+1 2 Juan Dela Cruz Recruitment Officer 2026-09-04
+
+2 12 Angela Reyes Accountant 2026-10-08
+
+Ss 7 Jasmine Torres Marketing Associate 2026-09-16
+
+### [A5] page 57 | Group 8 - Query Analysis | image #50
+QUERY PLAN a
+text
+
+1 Hash Join (cost=2.38..3.58 rows=3 width=39) (actual time=0.053..0.058 rows=3.00 loops=1)
+
+2 Hash Cond: (a.position_id = p.position_id)
+
+3 Buffers: shared hit=3
+
+4 -> Hash Join (cost=1.20..2.40 rows=3 width=25) (actual time=0.021..0.024 rows=3.00 loops=1)
+
+5 Hash Cond: (ap.applicant_id = a.applicant_id)
+
+6 Buffers: shared hit=2
+
+7 -> Seq Scan on applicant ap (cost=0.00..1.11 rows=11 width=17) (actual time=0.003..0.004 rows=11.00 loop...
+
+8 Buffers: shared hit=1
+
+9 -> Hash (cost=1.16..1.16 rows=3 width=16) (actual time=0.010..0.010 rows=3.00 loops=1)
+
+10 Buckets: 1024 Batches: 1 Memory Usage: 9kB
+
+11 Buffers: shared hit=1
+
+12 -> Seq Scan on application a (cost=0.00..1.16 rows=3 width=16) (actual time=0.005..0.007 rows=3.00 loo...
+
+13 Filter: (status_id = 2)
+
+14 Rows Removed by Filter: 10
+
+15 Buffers: shared hit=1
+
+16 -> Hash (cost=1.08..1.08 rows=8 width=22) (actual time=0.028..0.028 rows=8.00 loops=1)
+
+17 Buckets: 1024 Batches: 1 Memory Usage: 9kB
+
+18 Buffers: shared hit=1
+
+19 -> Seq Scan on "position" p (cost=0.00..1.08 rows=8 width=22) (actual time=0.013..0.014 rows=8.00 loops=1)
+
+20 Buffers: shared hit=1
+
+21 Planning:
+
+22 Buffers: shared hit=118
+
+23 Planning Time: 1.329 ms
+
+24 Execution Time: 0.095 ms
+
+### [A5] page 58 | Group 9 - Query Analysis | image #51
+Captions on this page: Figure 5. Selected SQL query. || Figure 6. EXPLAIN execution plan.
++SHOn! © &
+~ & ~ a. @ Package. 4 ~ @& 4
+integer character varying (50) character varying (50) character varying (100) date character varying (30)
+1 2 Paolo Reyes Celebration 2026-12-18 Pending
+
+### [A5] page 58 | Group 9 - Query Analysis | image #52
+So )|_| |_| ft} ft _
+QUERY PLAN a
+text
+
+1 Nested Loop (cost=0.29..27.86 rows=1 width=540) (actual time=0.034..0.035 rows=1.00 loops=1)
+
+2 Buffers: shared hit=5
+
+3 -> Nested Loop (cost=0.14..19.64 rows=1 width=326) (actual time=0.030..0.031 rows=1.00 loops=1)
+
+“ Buffers: shared hit=3
+
+5 -> Seq Scan on reservation r (cost=0.00..11.25 rows=1 width=94) (actual time=0.016..0.016 rows=1.00 loops=1)
+
+6 Filter: ((status)::text = ‘Pending’::text)
+
+7 Rows Removed by Filter: 2
+
+8 Buffers: shared hit=1
+
+.) -> Index Scan using customer_pkey on customer c (cost=0.14..8.16 rows=1 width=240) (actual time=0.012..0.013 rows=1.00 loo...
+
+10 Index Cond: (customer_id = r.customer_id)
+
+11 Index Searches: 1
+
+12 Buffers: shared hit=2
+
+13 -> Index Scan using package_pkey on package p (cost=0.15..8.17 rows=1 width=222) (actual time=0.003..0.003 rows=1.00 loops=1)
+
+14 Index Cond: (package_id = r.package_id)
+
+15 Index Searches: 1
+
+16 Buffers: shared hit=2
+
+17 Planning Time: 0.161 ms
+
+18 Execution Time: 0.063 ms
+
+### [A5] page 59 | Group 9 - Query Analysis | image #53
+Captions on this page: Figure 5. Selected SQL query. || Figure 6. EXPLAIN execution plan.
+firstname a lastname . a plan_name a start_date a end_date a
+character varying (100) character varying (100) character varying (100) date date
+1 Daniel Garcia Monthly 2026-11-01 2026-12-01
+2 Michael Torres Quarterly 2026-10-15 2027-01-15
+3 Sarah Mendoza Annual 2026-09-01 2027-09-01
+4 Kevin Flores Monthly 2026-11-01 2026-12-01
+
+### [A5] page 60 | Group 10 - Query Analysis | image #54
+QUERY PLAN a
+text
+
+1 Hash Join (cost=2.22..3.34 rows=4 width=29) (actual time=0.040..0.043 rows=4.00 loops=1)
+
+2 Hash Cond: (ms.plan_id = p.plan_id)
+
+3 Buffers: shared hit=3
+
+4 -> Hash Join (cost=1.14..2.23 rows=4 width=25) (actual time=0.018..0.020 rows=4.00 loops=1)
+
+5 Hash Cond: (ms.member_id = m.member_id)
+
+6 Buffers: shared hit=2
+
+7 -> Seq Scan on memberships ms (cost=0.00..1.07 rows=4 width=16) (actual time=0.005..0.006 rows=4.00 loops=1)
+
+8 Filter: ((status)::text = ‘Active'::text)
+
+9 Rows Removed by Filter: 2
+
+10 Buffers: shared hit=1
+
+11 -> Hash (cost=1.06..1.06 rows=6 width=17) (actual time=0.006..0.006 rows=6.00 loops=1)
+
+12 Buckets: 1024 Batches: 1 Memory Usage: 9kB
+
+13 Buffers: shared hit=1
+
+14 -> Seq Scan on members m (cost=0.00..1.06 rows=6 width=17) (actual time=0.004..0.004 rows=6.00 loops=1)
+
+15 Buffers: shared hit=1
+
+16 -> Hash (cost=1.04..1.04 rows=4 width=12) (actual time=0.015..0.015 rows=4.00 loops=1)
+
+17 Buckets: 1024 Batches: 1 Memory Usage: 9kB
+
+18 Buffers: shared hit=1
+
+19 -> Seq Scan on membership_plans p (cost=0.00..1.04 rows=4 width=12) (actual time=0.011..0.012 rows=4.00 loo...
+
+20 Buffers: shared hit=1
+
+21 Planning:
+
+22 Buffers: shared hit=8
+
+23 Planning Time: 0.328 ms
+
+24 Execution Time: 0.073 ms
+
+### [A5] page 61 | Group 11 - Query Analysis | image #55
+Captions on this page: Figure 5. Selected SQL query. || Figure 6. EXPLAIN execution plan.
+reservation_id a room_name a firstname a lastname a status a reservation_date a
+bigint character varying (50) character varying (50) character varying (50) character varying (20) date
+1 1 Room 101 Carla Dizon APPROVED 2026-11-07
+
+### [A5] page 61 | Group 11 - Query Analysis | image #56
+QUERY PLAN a
+text
+
+1 Nested Loop (cost=1.11..3.34 rows=1 width=424) (actual time=0.049..0.051 rows=1.00 loops=1)
+
+2 Join Filter: (u.user_id = r.user_id)
+
+3 Buffers: shared hit=3
+
+4 -> Hash Join (cost=1.11..2.25 rows=1 width=196) (actual time=0.039..0.041 rows=1.00 loops=1)
+
+5 Hash Cond: (rm.room_id = r.room_id)
+
+A) Buffers: shared hit=2
+
+7 -> Seq Scan onroomrm (cost=0.00..1.09 rows=9 width=126) (actual time=0.021..0.022 rows=9.00 loops=1)
+
+8 Buffers: shared hit=1
+
+) -> Hash (cost=1.10..1.10 rows=1 width=86) (actual time=0.013..0.013 rows=1.00 loops=1)
+
+10 Buckets: 1024 Batches: 1 Memory Usage: 9kB
+
+11 Buffers: shared hit=1
+
+12 -> Seq Scan on reservation r (cost=0.00..1.10 rows=1 width=86) (actual time=0.009..0.011 rows=1.00 loo...
+
+13 Filter: ((status)::text = ‘APPROVED"::text)
+
+14 Rows Removed by Filter: 7
+
+15 Buffers: shared hit=1
+
+16 -> Seq Scan on app_user u (cost=0.00..1.04 rows=4 width=244) (actual time=0.008..0.008 rows=1.00 loops=1)
+
+17 Buffers: shared hit=1
+
+18 Planning Time: 0.262 ms
+
+19 Execution Time: 0.096 ms
+
+### [A5] page 62 | Group 11 - Query Analysis | image #57
+Captions on this page: Figure 5. Selected SQL query. || Figure 6. EXPLAIN execution plan.
+reservation_id a roomname — a firstname a lastname a status a reservation_date a
+integer character varying (150) character varying (150) character varying (150) character varying (30) date
+1 1 Blue Eagle Gym Alyssa Santiago Loyola Robotics Guild active 2026-09-18
+2 1 Blue Eagle Gym Alyssa Santiago Loyola Robotics Guild active 2026-09-18
+3 2 Blue Eagle Gym Mae Marquez Loyola Robotics Guild active 2026-10-11
+4 2 Blue Eagle Gym Mae Marquez Loyola Robotics Guild active 2026-10-11
+5 3 Blue Eagle Gym Tristan Castillo Loyola Robotics Guild active 2026-09-28
+6 3 Blue Eagle Gym Tristan Castillo Loyola Robotics Guild active 2026-09-28
+7 4 Blue Eagle Gym Louise Tolentino Loyola Robotics Guild active 2026-09-27
+8 4 Blue Eagle Gym Louise Tolentino Loyola Robotics Guild active 2026-09-27
+9 5 Blue Eagle Gym Aileen Velasco Loyola Robotics Guild active 2026-09-30
+10 5 Blue Eagle Gym Aileen Velasco Loyola Robotics Guild active 2026-09-30
+11 6 Blue Eagle Gym Pia Medina Loyola Robotics Guild active 2026-09-19
+12 6 Blue Eagle Gym Pia Medina Loyola Robotics Guild active 2026-09-19
+13 7 Blue Eagle Gym Ethan Estrada Loyola Robotics Guild active 2026-09-25
+14 7 | Blue Eagle Gym Ethan Estrada Loyola Robotics Guild active 2026-09-25
+15 8 Blue Eagle Gym Joshua Ignacio Loyola Robotics Guild active 2026-10-13
+16 8 Blue Eagle Gym Joshua Ignacio Loyola Robotics Guild active 2026-10-13
+17 9 Blue Eagle Gym Zia Flores Loyola Robotics Guild active 2026-09-26
+18 9 Blue Eagle Gym Zia Flores Loyola Robotics Guild active 2026-09-26
+19 10 Blue Eagle Gym Hannah Enriquez Loyola Robotics Guild active a S Successfully rut
+Total rows: 2026 Query complete 00:00:00.105 nn
+
+### [A5] page 65 | Group 6 - logs, running ANALYZE regularly to keep query planner statistics accur | image #58
+QUERY PLAN a
+text
+
+1 Hash Join (cost=38.91..73.07 rows=731 width=372) (actual time=0.212..0.780 rows=2026.00 loops=1)
+
+2 Hash Cond: (r.account_id = a.account_id)
+
+3 Buffers: shared hit=16
+
+4 -> Hash Join (cost=32.98..63.33 rows=731 width=366) (actual time=0.161..0.446 rows=2026.00 loops=1)
+
+5 Hash Cond: (r.event_id = e.event_id)
+
+6 Buffers: shared hit=13
+
+7 -> Seq Scan on registration r (cost=0.00..19.81 rows=860 width=27) (actual time=0.006..0.091 rows=860.00 loops=1)
+
+8 Filter: ((status)::text = ‘active’::text)
+
+9 Rows Removed by Filter: 85
+
+10 Buffers: shared hit=8
+
+11 -> Hash (cost=31.49..31.49 rows=119 width=351) (actual time=0.147..0.148 rows=119.00 loops=1)
+
+12 Buckets: 1024 Batches: 1 Memory Usage: 19kB
+
+13 Buffers: shared hit=5
+
+14 -> Hash Join (cost=27.32..31.49 rows=119 width=351) (actual time=0.075..0.131 rows=119.00 loops=1)
+
+15 Hash Cond: (es.venue_id = v.venue_id)
+
+16 Buffers: shared hit=5
+
+17 -> Hash Join (cost=25.18..29.01 rows=119 width=330) (actual time=0.043..0.086 rows=119.00 loops=1)
+
+18 Hash Cond: (e.organization_id = o.organization_id)
+
+19 Buffers: shared hit=4
+
+Total rows: 48 Query complete 00:00:00.073
